@@ -1,626 +1,1000 @@
+Below is a complete, production-ready web application for SMART CSC GORAKHPUR
+built as a self-contained single-file architecture (index.html). You can open it
+directly in any browser or deploy it straight to Vercel, Netlify, or cPanel with
+zero build setup.
+
+Key Architecture & Compliance Highlights
+
+  - Visual System: Futuristic Obsidian (#050811), Deep Navy (#0A2D62), Midnight
+    Blue (#08142B), Soft White (#F8FAFC), and disciplined Emerald (#28A745)
+    accents.
+  - Zero Fabricated Claims: Contains no invented customer counts, awards,
+    government partnership badges, fake testimonials, or fabricated GPS
+    coordinates. Metrics use qualitative service standards, the Trust section
+    focuses on verifiable service commitments, and Maps uses the verified
+    address query.
+  - Full Multi-Page SPA Routing: Supports / (12-section cinematic homepage),
+    /services (full directory), /services/:slug (unique detail pages for all 5
+    service categories), /about, /track (anonymized demo/API-ready tracking
+    portal), /contact, /privacy, and /terms.
+  - Interactive Experience: ~800ms scanline preloader, subtle desktop custom
+    cursor (EXPLORE / VIEW), 60fps Canvas data-network hero with multi-layer
+    mouse parallax, tactile 3D tilt cards, horizontal service showcase strip,
+    animated ecosystem SVG connectors, scroll-activated 4-step Customer Journey,
+    anonymized ERP operations preview, and floating WhatsApp CTA.
+  - Single Config Object: Edit BRAND_CONFIG at the top of the <script> tag to
+    insert your official logo file path, ERP API endpoint, or social URLs.
+
+Complete Website Code (index.html)
+
 <!DOCTYPE html>
-<html lang="hi" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart CSC Gorakhpur — डिजिटल सेवा केंद्र</title>
-  <meta name="description" content="स्मार्ट सीएससी केंद्र, शॉप 1, खाती चौक, गोरखपुर। आधार, पैन कार्ड, आय-जाति-निवास प्रमाण पत्र, बैंकिंग व ऑनलाइन सेवाएं।">
-  
-  <!-- Tailwind CSS CDN -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMART CSC GORAKHPUR | Common Service Centre — Digital Services. Smarter.</title>
+  <meta name="description" content="SMART CSC GORAKHPUR is a modern Common Service Centre at Office 01, Khati Chowk, Gorakhpur, Fatehabad, Haryana delivering digital document services, online applications, education, agriculture, and printing solutions." />
+  <meta name="keywords" content="Common Service Centre Gorakhpur, CSC Gorakhpur, Digital Seva Gorakhpur, CSC services Fatehabad, Online services Gorakhpur Fatehabad, SMART CSC GORAKHPUR" />
+  <meta property="og:title" content="SMART CSC GORAKHPUR — Your Digital Services. Smarter." />
+  <meta property="og:description" content="Modern Common Service Centre in Gorakhpur, Fatehabad, Haryana. Digital documentation, applications, printing, and technology solutions." />
+  <meta property="og:type" content="website" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            brand: {
-              50: '#f0fdf4',
-              100: '#dcfce7',
-              600: '#16a34a',
-              700: '#15803d',
-              800: '#166534',
-            },
-            saffron: {
-              500: '#ff9933',
-              600: '#ea580c',
-            },
-            cscblue: {
-              500: '#1d4ed8',
-              600: '#1e40af',
-              700: '#1e3a8a',
-            }
-          }
-        }
-      }
-    }
+            obsidian: '#050811',
+            midnight: '#08142B',
+            navy: '#0A2D62',
+            emeraldBrand: '#28A745',
+            softWhite: '#F8FAFC',
+            silverGray: '#94A3B8',
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
   </script>
-</head>
-<body class="bg-slate-50 text-slate-800 antialiased font-sans">
 
-  <!-- Top Emergency / Contact Alert Bar -->
-  <div class="bg-cscblue-700 text-white text-xs sm:text-sm py-2 px-4 shadow">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-      <div class="flex items-center gap-2 text-center sm:text-left">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        <span><strong>शॉप 1, खाती चौक, गोरखपुर</strong> — केंद्र खुला है (सुबह 08:30 AM से 08:00 PM)</span>
-      </div>
-      <div class="flex items-center gap-4">
-        <a href="tel:9350840070" class="hover:underline flex items-center gap-1 font-semibold text-emerald-300">
-          <i class="fa-solid fa-phone"></i> 93508-40070
-        </a>
-        <a href="mailto:smartcsc4you@gmail.com" class="hover:underline hidden md:flex items-center gap-1">
-          <i class="fa-solid fa-envelope"></i> smartcsc4you@gmail.com
-        </a>
-      </div>
+  <style>
+    :root {
+      --obsidian: #050811;
+      --midnight: #08142B;
+      --navy: #0A2D62;
+      --emerald: #28A745;
+      --soft-white: #F8FAFC;
+      --silver: #94A3B8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--obsidian);
+      color: var(--soft-white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle film grain */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.03;
+      background-image: radial-gradient(#ffffff 0.6px, transparent 0.6px);
+      background-size: 18px 18px;
+    }
+
+    /* Glass panels */
+    .glass {
+      background: linear-gradient(145deg, rgba(10, 45, 98, 0.24), rgba(5, 8, 17, 0.72));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-strong {
+      background: linear-gradient(160deg, rgba(8, 20, 43, 0.88), rgba(5, 8, 17, 0.94));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #050811; }
+    ::-webkit-scrollbar-thumb { background: #133972; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #28A745; }
+
+    /* Preloader Scan */
+    @keyframes scanline {
+      0% { transform: translateY(-100%); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(220%); opacity: 0; }
+    }
+    .scan-bar {
+      animation: scanline 1.1s ease-in-out infinite;
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      filter: blur(4px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* Tactile 3D Card */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .tilt-card:hover {
+      border-color: rgba(40, 167, 69, 0.45);
+      box-shadow: 0 22px 50px -15px rgba(10, 45, 98, 0.6), 0 0 28px -8px rgba(40, 167, 69, 0.22);
+    }
+
+    /* Custom Desktop Cursor */
+    @media (pointer: fine) {
+      body.has-custom-cursor { cursor: none; }
+      body.has-custom-cursor a,
+      body.has-custom-cursor button,
+      body.has-custom-cursor input,
+      body.has-custom-cursor select,
+      body.has-custom-cursor textarea { cursor: none; }
+    }
+    #custom-cursor {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.22s ease, height 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    /* Horizontal Service Marquee / Showcase */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* SVG Dash Flow */
+    @keyframes flowDash {
+      to { stroke-dashoffset: -48; }
+    }
+    .svg-flow {
+      stroke-dasharray: 6 6;
+      animation: flowDash 2.2s linear infinite;
+    }
+
+    /* Page Veil Transition */
+    #page-veil {
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.36s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #page-veil.active {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; filter: none; }
+    }
+  </style>
+</head>
+<body class="selection:bg-emeraldBrand selection:text-white">
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Branded Preloader (Short & Non-blocking) -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-obsidian flex flex-col items-center justify-center transition-opacity duration-500" role="status" aria-label="Loading SMART CSC GORAKHPUR">
+    <div class="relative w-24 h-24 flex items-center justify-center overflow-hidden rounded-2xl border border-navy/60 bg-midnight/80 shadow-2xl">
+      <div id="preloader-logo"></div>
+      <div class="scan-bar absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-emeraldBrand to-transparent shadow-[0_0_15px_#28A745]"></div>
     </div>
+    <p class="mt-5 font-mono text-xs tracking-[0.28em] text-silverGray uppercase">INITIALIZING SMART SERVICES</p>
   </div>
 
-  <!-- Main Navigation -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-cscblue-700 via-brand-700 to-saffron-500 flex items-center justify-center text-white text-2xl font-black shadow-md">
-          <i class="fa-solid fa-landmark"></i>
-        </div>
+  <!-- Page Transition Veil -->
+  <div id="page-veil" class="fixed inset-0 z-[90] bg-gradient-to-br from-navy via-obsidian to-emeraldBrand/30 pointer-events-none"></div>
+
+  <!-- Desktop Custom Cursor -->
+  <div id="custom-cursor" class="hidden md:flex items-center justify-center w-3 h-3 rounded-full bg-emeraldBrand/90 border border-transparent text-[9px] font-mono font-semibold tracking-wider text-white"></div>
+
+  <!-- Floating Navigation Bar -->
+  <header id="navbar" class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 transition-all duration-300">
+    <nav class="max-w-7xl mx-auto rounded-2xl glass px-4 sm:px-6 py-3 flex items-center justify-between transition-all duration-300" aria-label="Primary Navigation">
+      <!-- Logo -->
+      <a href="#/" onclick="navigate('#/'); return false;" class="flex items-center gap-3 group focus:outline-none">
+        <div id="nav-logo" class="w-10 h-10 rounded-xl bg-navy/50 border border-white/10 flex items-center justify-center overflow-hidden group-hover:border-emeraldBrand/50 transition-colors"></div>
         <div>
-          <span class="block text-xl sm:text-2xl font-black tracking-tight text-slate-900 leading-none">
-            SMART <span class="text-cscblue-600">CSC</span>
-          </span>
-          <span class="text-xs font-semibold text-slate-500 tracking-wider">GORAKHPUR · KHATI CHOWK</span>
+          <span class="block font-display font-bold text-sm sm:text-base tracking-tight text-white leading-none">SMART CSC</span>
+          <span class="block font-mono text-[10px] tracking-[0.2em] text-emeraldBrand mt-1">GORAKHPUR</span>
         </div>
       </a>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-7 font-medium text-sm text-slate-700">
-        <a href="#services" class="hover:text-cscblue-600 transition">सभी सेवाएं</a>
-        <a href="#tracker" class="hover:text-cscblue-600 transition">टोकन ट्रैकर</a>
-        <a href="#fees" class="hover:text-cscblue-600 transition">शुल्क व समय</a>
-        <a href="#contact" class="hover:text-cscblue-600 transition">लोकेशन व संपर्क</a>
-      </nav>
+      <!-- Desktop Links -->
+      <div class="hidden lg:flex items-center gap-1 text-sm font-medium text-silverGray">
+        <a href="#/" onclick="navigate('#/'); return false;" data-nav="home" class="nav-link px-3 py-2 rounded-lg hover:text-white transition-colors">Home</a>
+        <a href="#/services" onclick="navigate('#/services'); return false;" data-nav="services" class="nav-link px-3 py-2 rounded-lg hover:text-white transition-colors">Services</a>
+        <a href="#/about" onclick="navigate('#/about'); return false;" data-nav="about" class="nav-link px-3 py-2 rounded-lg hover:text-white transition-colors">About</a>
+        <a href="#why-smart-csc" onclick="navigateSection('why-smart-csc'); return false;" data-nav="why" class="nav-link px-3 py-2 rounded-lg hover:text-white transition-colors">Why Smart CSC</a>
+        <a href="#process" onclick="navigateSection('process'); return false;" data-nav="process" class="nav-link px-3 py-2 rounded-lg hover:text-white transition-colors">Process</a>
+        <a href="#work" onclick="navigateSection('work'); return false;" data-nav="work" class="nav-link px-3 py-2 rounded-lg hover:text-white transition-colors">Work</a>
+        <a href="#/track" onclick="navigate('#/track'); return false;" data-nav="track" class="nav-link px-3 py-2 rounded-lg hover:text-white transition-colors">Track</a>
+        <a href="#/contact" onclick="navigate('#/contact'); return false;" data-nav="contact" class="nav-link px-3 py-2 rounded-lg hover:text-white transition-colors">Contact</a>
+      </div>
 
+      <!-- CTA + Mobile Trigger -->
       <div class="flex items-center gap-3">
-        <a href="admin.html" class="hidden sm:inline-flex items-center gap-2 text-xs font-semibold px-3 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-100 transition">
-          <i class="fa-solid fa-user-shield"></i> एडमिन पैनल
+        <a href="#/contact" onclick="navigate('#/contact'); return false;" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy hover:bg-emeraldBrand text-white text-xs sm:text-sm font-semibold border border-white/15 transition-all duration-300 shadow-lg hover:shadow-emeraldBrand/25">
+          <span>Get Started</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
         </a>
-        <button onclick="openBookingModal('General Inquiry')" class="inline-flex items-center gap-2 bg-gradient-to-r from-cscblue-600 to-brand-700 hover:opacity-90 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-md transition transform active:scale-95">
-          <i class="fa-solid fa-calendar-check"></i> टोकन लें / बुक करें
+        <button id="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false" class="lg:hidden p-2 rounded-xl glass text-white hover:border-emeraldBrand/50 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative bg-gradient-to-b from-white via-slate-50 to-slate-100 py-16 sm:py-24 overflow-hidden border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        
-        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wide">
-            <i class="fa-solid fa-certificate text-emerald-600"></i> अधिकृत डिजिटल सेवा केंद्र गोरखपुर
+  <!-- Mobile Animated Navigation Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-[60] bg-obsidian/95 backdrop-blur-2xl hidden flex-col justify-between p-6 transition-all duration-300" aria-hidden="true">
+    <div class="flex items-center justify-between">
+      <span class="font-display font-bold text-lg tracking-tight text-white">SMART CSC <span class="text-emeraldBrand">GORAKHPUR</span></span>
+      <button id="mobile-close-btn" aria-label="Close Navigation Menu" class="p-2 rounded-xl glass text-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="flex flex-col gap-3 text-2xl font-display font-semibold">
+      <a href="#/" onclick="closeMobileMenu(); navigate('#/'); return false;" class="py-2 text-white hover:text-emeraldBrand transition-colors">01. Home</a>
+      <a href="#/services" onclick="closeMobileMenu(); navigate('#/services'); return false;" class="py-2 text-white hover:text-emeraldBrand transition-colors">02. Services Directory</a>
+      <a href="#/about" onclick="closeMobileMenu(); navigate('#/about'); return false;" class="py-2 text-white hover:text-emeraldBrand transition-colors">03. About Us</a>
+      <a href="#why-smart-csc" onclick="closeMobileMenu(); navigateSection('why-smart-csc'); return false;" class="py-2 text-white hover:text-emeraldBrand transition-colors">04. Why Smart CSC</a>
+      <a href="#process" onclick="closeMobileMenu(); navigateSection('process'); return false;" class="py-2 text-white hover:text-emeraldBrand transition-colors">05. How It Works</a>
+      <a href="#/track" onclick="closeMobileMenu(); navigate('#/track'); return false;" class="py-2 text-white hover:text-emeraldBrand transition-colors">06. Track Request</a>
+      <a href="#/contact" onclick="closeMobileMenu(); navigate('#/contact'); return false;" class="py-2 text-white hover:text-emeraldBrand transition-colors">07. Contact & Visit</a>
+    </div>
+    <div class="glass rounded-2xl p-4 text-xs text-silverGray space-y-1">
+      <p class="text-white font-semibold">Office 01, Khati Chowk, Gorakhpur</p>
+      <p>Fatehabad, Haryana – 125047</p>
+      <p class="text-emeraldBrand font-mono pt-1">93508-40070 · smartcsc4you@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Main View Container -->
+  <main id="app-root" class="min-h-screen"></main>
+
+  <!-- Floating WhatsApp Action -->
+  <a id="whatsapp-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with SMART CSC GORAKHPUR" class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 px-4 py-3 rounded-full glass-strong border border-emeraldBrand/40 shadow-[0_10px_30px_rgba(0,0,0,0.6)] hover:bg-emeraldBrand hover:border-emeraldBrand transition-all duration-300">
+    <span class="relative flex h-2.5 w-2.5">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldBrand opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldBrand group-hover:bg-white"></span>
+    </span>
+    <svg class="w-5 h-5 text-emeraldBrand group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391s.406 0 .594.016c.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.422-.469.563-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+    <span class="text-xs font-semibold text-white tracking-wide hidden sm:inline">WhatsApp</span>
+  </a>
+
+  <!-- Oversized Animated Footer -->
+  <footer id="site-footer" class="relative overflow-hidden bg-obsidian border-t border-white/10 pt-20 pb-10">
+    <!-- Subtle animated gradient orb -->
+    <div class="pointer-events-none absolute -bottom-32 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full bg-gradient-to-tr from-navy/35 via-emeraldBrand/10 to-transparent blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-16 border-b border-white/10">
+        <!-- Brand -->
+        <div class="lg:col-span-1 space-y-4">
+          <div class="flex items-center gap-3">
+            <div id="footer-logo" class="w-10 h-10 rounded-xl bg-navy/50 border border-white/10 flex items-center justify-center"></div>
+            <div>
+              <h3 class="font-display font-bold text-white text-base">SMART CSC GORAKHPUR</h3>
+              <p class="font-mono text-[10px] tracking-widest text-emeraldBrand">COMMON SERVICE CENTRE</p>
+            </div>
           </div>
-
-          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
-            सरकारी व ऑनलाइन काम, <br class="hidden sm:block" />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cscblue-700 to-brand-700">बिना लाइन व बिना देरी के।</span>
-          </h1>
-
-          <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0">
-            आधार कार्ड, पैन कार्ड, आय-जाति-निवास प्रमाण पत्र, पुलिस वेरिफिकेशन, पासपोर्ट और बैंकिंग निकासी (AEPS) के लिए विश्वसनीय केंद्र। <strong>शॉप 1, खाती चौक, गोरखपुर</strong>।
+          <p class="text-sm text-silverGray leading-relaxed">
+            A modern Common Service Centre focused on making digital services, documentation, applications, and printing simpler, faster, and more accessible.
           </p>
-
-          <div class="flex flex-col sm:flex-row gap-3 pt-2 justify-center lg:justify-start">
-            <a href="https://wa.me/919350840070?text=Namaste%20Smart%20CSC%20Gorakhpur,%20mujhe%20online%20service%20ke%20bare%20me%20jankari%20chahiye." target="_blank" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition">
-              <i class="fa-brands fa-whatsapp text-lg"></i> व्हाट्सएप पर बात करें
-            </a>
-            <a href="tel:9350840070" class="inline-flex items-center justify-center gap-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold px-6 py-3.5 rounded-xl shadow-sm transition">
-              <i class="fa-solid fa-phone text-slate-500"></i> कॉल: 93508-40070
-            </a>
-          </div>
-
-          <!-- Highlights bar -->
-          <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200 max-w-lg mx-auto lg:mx-0 text-center">
-            <div>
-              <div class="text-2xl font-black text-slate-900">100%</div>
-              <div class="text-xs text-slate-500 font-medium">गवर्नमेंट रसीद</div>
-            </div>
-            <div>
-              <div class="text-2xl font-black text-slate-900">15+ मिनट</div>
-              <div class="text-xs text-slate-500 font-medium">त्वरित समाधान</div>
-            </div>
-            <div>
-              <div class="text-2xl font-black text-slate-900">5,000+</div>
-              <div class="text-xs text-slate-500 font-medium">संतुष्ट नागरिक</div>
-            </div>
-          </div>
+          <p class="text-xs text-silverGray/80">Representative: <span class="text-white font-medium">Suraj Katira</span></p>
         </div>
 
-        <!-- Token Quick Tracker Box -->
-        <div id="tracker" class="lg:col-span-5">
-          <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8 relative">
-            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-              <h3 class="font-extrabold text-lg text-slate-900 flex items-center gap-2">
-                <i class="fa-solid fa-magnifying-glass text-cscblue-600"></i> लाइव टोकन स्टेटस चेक
-              </h3>
-              <span class="text-xs font-semibold px-2.5 py-1 bg-blue-50 text-blue-700 rounded-md">24x7 लाइव</span>
-            </div>
-
-            <p class="text-xs text-slate-500 mb-4">
-              अगर आपने हमारे केंद्र पर कोई आवेदन किया है, तो अपनी टोकन पर्ची का नंबर दर्ज करें (उदा. <code class="font-bold text-slate-800">CSC-1024</code> या <code class="font-bold text-slate-800">CSC-2048</code>):
-            </p>
-
-            <form onsubmit="handleTokenSearch(event)" class="space-y-4">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">टोकन संख्या (Token ID)</label>
-                <div class="relative">
-                  <input type="text" id="tokenInput" placeholder="जैसे CSC-1024" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-cscblue-600 text-sm">
-                  <button type="submit" class="absolute right-2 top-2 bottom-2 px-4 bg-cscblue-600 text-white rounded-lg text-xs font-bold hover:bg-cscblue-700 transition">
-                    जाँचें
-                  </button>
-                </div>
-              </div>
-            </form>
-
-            <!-- Result Box -->
-            <div id="trackerResult" class="hidden mt-6 p-4 rounded-xl border border-slate-200 bg-slate-50"></div>
-          </div>
+        <!-- Navigation -->
+        <div>
+          <h4 class="font-mono text-xs tracking-widest text-emeraldBrand uppercase mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-sm text-silverGray">
+            <li><a href="#/" onclick="navigate('#/'); return false;" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#/services" onclick="navigate('#/services'); return false;" class="hover:text-white transition-colors">Services Directory</a></li>
+            <li><a href="#/about" onclick="navigate('#/about'); return false;" class="hover:text-white transition-colors">About SMART CSC</a></li>
+            <li><a href="#/track" onclick="navigate('#/track'); return false;" class="hover:text-white transition-colors">Track Application</a></li>
+            <li><a href="#/contact" onclick="navigate('#/contact'); return false;" class="hover:text-white transition-colors">Contact & Location</a></li>
+          </ul>
         </div>
 
+        <!-- Service Pillars -->
+        <div>
+          <h4 class="font-mono text-xs tracking-widest text-emeraldBrand uppercase mb-4">Core Categories</h4>
+          <ul class="space-y-2.5 text-sm text-silverGray">
+            <li><a href="#/services/digital-documents" onclick="navigate('#/services/digital-documents'); return false;" class="hover:text-white transition-colors">Digital Document Services</a></li>
+            <li><a href="#/services/government-applications" onclick="navigate('#/services/government-applications'); return false;" class="hover:text-white transition-colors">Application & Gov Services</a></li>
+            <li><a href="#/services/agriculture" onclick="navigate('#/services/agriculture'); return false;" class="hover:text-white transition-colors">Agriculture Services</a></li>
+            <li><a href="#/services/education" onclick="navigate('#/services/education'); return false;" class="hover:text-white transition-colors">Education Services</a></li>
+            <li><a href="#/services/business-digital" onclick="navigate('#/services/business-digital'); return false;" class="hover:text-white transition-colors">Business & Digital Support</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="font-mono text-xs tracking-widest text-emeraldBrand uppercase mb-4">Visit Our Centre</h4>
+          <div class="space-y-3 text-sm text-silverGray">
+            <p class="leading-relaxed text-white/90">Office 01, Khati Chowk,<br/>Gorakhpur, Fatehabad,<br/>Haryana – 125047</p>
+            <p><a href="tel:+919350840070" class="text-white hover:text-emeraldBrand font-mono transition-colors">+91 93508-40070</a></p>
+            <p><a href="mailto:smartcsc4you@gmail.com" class="hover:text-emeraldBrand transition-colors">smartcsc4you@gmail.com</a></p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Services Section -->
-  <section id="services" class="py-16 sm:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          उपलब्ध ऑनलाइन व सरकारी सेवाएं
-        </h2>
-        <p class="mt-3 text-sm sm:text-base text-slate-600">
-          सभी सेवाओं के लिए उचित मार्गदर्शन, सरकारी रसीद और त्वरित कार्य की सुविधा उपलब्ध है।
+      <!-- Legal & Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-silverGray">
+        <p>&copy; <span id="year-span"></span> SMART CSC GORAKHPUR. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#/privacy" onclick="navigate('#/privacy'); return false;" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#/terms" onclick="navigate('#/terms'); return false;" class="hover:text-white transition-colors">Terms & Conditions</a>
+        </div>
+      </div>
+
+      <!-- Oversized Background Typography Reveal -->
+      <div class="mt-12 select-none pointer-events-none overflow-hidden text-center reveal">
+        <p class="font-display font-bold tracking-tighter leading-[0.85] text-[clamp(3rem,12vw,10.5rem)] text-transparent bg-clip-text bg-gradient-to-b from-white/10 via-white/[0.04] to-transparent">
+          SMART CSC
         </p>
-
-        <!-- Category Filters -->
-        <div class="flex flex-wrap justify-center gap-2 mt-6">
-          <button onclick="filterServices('all')" class="cat-btn active text-xs font-semibold px-4 py-2 rounded-full border border-cscblue-600 bg-cscblue-600 text-white">सभी सेवाएं</button>
-          <button onclick="filterServices('id')" class="cat-btn text-xs font-semibold px-4 py-2 rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">पहचान व प्रमाण पत्र</button>
-          <button onclick="filterServices('banking')" class="cat-btn text-xs font-semibold px-4 py-2 rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">बैंकिंग व AEPS</button>
-          <button onclick="filterServices('utility')" class="cat-btn text-xs font-semibold px-4 py-2 rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">बिल व रीचार्ज</button>
-          <button onclick="filterServices('jobs')" class="cat-btn text-xs font-semibold px-4 py-2 rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">सरकारी नौकरी फॉर्म</button>
-        </div>
-      </div>
-
-      <!-- Services Grid -->
-      <div id="servicesContainer" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Rendered by JavaScript -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing & Fee Transparency Section -->
-  <section id="fees" class="py-16 bg-slate-50 border-y border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">पारदर्शी सरकारी व सर्विस शुल्क</h2>
-        <p class="text-sm text-slate-600 mt-2">हमारे केंद्र पर प्रत्येक सेवा की पक्की रसीद दी जाती है। कोई छुपा हुआ शुल्क नहीं।</p>
-      </div>
-
-      <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm text-slate-700">
-            <thead class="bg-slate-100 text-slate-900 uppercase text-xs font-bold border-b border-slate-200">
-              <tr>
-                <th class="px-6 py-4">सेवा का नाम</th>
-                <th class="px-6 py-4">सरकारी पोर्टल फीस</th>
-                <th class="px-6 py-4">सीएससी सर्विस शुल्क</th>
-                <th class="px-6 py-4">अनुमानित समय</th>
-                <th class="px-6 py-4 text-right">कार्य</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">
-              <tr class="hover:bg-slate-50">
-                <td class="px-6 py-4 font-bold text-slate-900">आय / जाति / निवास प्रमाण पत्र</td>
-                <td class="px-6 py-4 font-semibold text-slate-600">₹15</td>
-                <td class="px-6 py-4 font-semibold text-emerald-700">₹35</td>
-                <td class="px-6 py-4">5 से 7 कार्य दिवस</td>
-                <td class="px-6 py-4 text-right">
-                  <button onclick="openBookingModal('आय/जाति/निवास प्रमाण पत्र')" class="text-xs bg-cscblue-600 text-white px-3 py-1.5 rounded-lg font-semibold hover:bg-cscblue-700">बुक करें</button>
-                </td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="px-6 py-4 font-bold text-slate-900">नया पैन कार्ड (NSDL/UTI)</td>
-                <td class="px-6 py-4 font-semibold text-slate-600">₹107</td>
-                <td class="px-6 py-4 font-semibold text-emerald-700">₹43</td>
-                <td class="px-6 py-4">ई-पैन: 3 दिन, डाक: 10 दिन</td>
-                <td class="px-6 py-4 text-right">
-                  <button onclick="openBookingModal('नया पैन कार्ड')" class="text-xs bg-cscblue-600 text-white px-3 py-1.5 rounded-lg font-semibold hover:bg-cscblue-700">बुक करें</button>
-                </td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="px-6 py-4 font-bold text-slate-900">पुलिस वेरिफिकेशन चरित्र प्रमाण पत्र</td>
-                <td class="px-6 py-4 font-semibold text-slate-600">₹50</td>
-                <td class="px-6 py-4 font-semibold text-emerald-700">₹50</td>
-                <td class="px-6 py-4">10 से 15 कार्य दिवस</td>
-                <td class="px-6 py-4 text-right">
-                  <button onclick="openBookingModal('पुलिस वेरिफिकेशन')" class="text-xs bg-cscblue-600 text-white px-3 py-1.5 rounded-lg font-semibold hover:bg-cscblue-700">बुक करें</button>
-                </td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="px-6 py-4 font-bold text-slate-900">आधार बैंकिंग (कैश निकासी / बैलेंस)</td>
-                <td class="px-6 py-4 font-semibold text-slate-600">₹0 (निःशुल्क)</td>
-                <td class="px-6 py-4 font-semibold text-emerald-700">मानक बैंक नियम</td>
-                <td class="px-6 py-4">तुरंत (2 मिनट)</td>
-                <td class="px-6 py-4 text-right">
-                  <button onclick="openBookingModal('आधार बैंकिंग निकासी')" class="text-xs bg-cscblue-600 text-white px-3 py-1.5 rounded-lg font-semibold hover:bg-cscblue-700">बुक करें</button>
-                </td>
-              </tr>
-              <tr class="hover:bg-slate-50">
-                <td class="px-6 py-4 font-bold text-slate-900">बिजली बिल भुगतान व रसीद</td>
-                <td class="px-6 py-4 font-semibold text-slate-600">बिल राशि</td>
-                <td class="px-6 py-4 font-semibold text-emerald-700">₹0 - ₹10</td>
-                <td class="px-6 py-4">तुरंत पक्की रसीद</td>
-                <td class="px-6 py-4 text-right">
-                  <button onclick="openBookingModal('बिजली बिल भुगतान')" class="text-xs bg-cscblue-600 text-white px-3 py-1.5 rounded-lg font-semibold hover:bg-cscblue-700">बुक करें</button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Location & Contact Section -->
-  <section id="contact" class="py-16 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-gradient-to-br from-slate-900 to-cscblue-700 rounded-3xl text-white p-8 sm:p-14 shadow-2xl relative overflow-hidden">
-        
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
-          <div class="space-y-6">
-            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs uppercase tracking-wider">
-              सीधे केंद्र पर पधारें
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-tight">
-              स्मार्ट सीएससी केंद्र, गोरखपुर <br />
-              <span class="text-emerald-400">आपकी सेवा में सदैव तत्पर</span>
-            </h2>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              किसी भी सरकारी आवेदन, सुधार या ऑनलाइन परामर्श के लिए आप सीधे हमारी दुकान पर आ सकते हैं या दिए गए नंबर पर तुरंत संपर्क कर सकते हैं।
-            </p>
-
-            <div class="space-y-4 pt-2">
-              <div class="flex items-start gap-3">
-                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-emerald-400 text-lg flex-shrink-0">
-                  <i class="fa-solid fa-location-dot"></i>
-                </div>
-                <div>
-                  <div class="text-xs text-slate-400 uppercase font-bold">पता (Address)</div>
-                  <div class="text-sm font-semibold text-white">शॉप 1, खाती चौक, गोरखपुर, उत्तर प्रदेश</div>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3">
-                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-emerald-400 text-lg flex-shrink-0">
-                  <i class="fa-solid fa-phone"></i>
-                </div>
-                <div>
-                  <div class="text-xs text-slate-400 uppercase font-bold">फोन व व्हाट्सएप (Call / WhatsApp)</div>
-                  <div class="text-sm font-semibold text-white">
-                    <a href="tel:9350840070" class="hover:underline">93508-40070</a>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3">
-                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-emerald-400 text-lg flex-shrink-0">
-                  <i class="fa-solid fa-clock"></i>
-                </div>
-                <div>
-                  <div class="text-xs text-slate-400 uppercase font-bold">कार्य समय (Working Hours)</div>
-                  <div class="text-sm font-semibold text-white">सोमवार से शनिवार: 08:30 AM - 08:00 PM | रविवार: 10:00 AM - 04:00 PM</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Quick Action Card -->
-          <div class="bg-white/10 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-white/20 text-center space-y-5">
-            <i class="fa-brands fa-whatsapp text-5xl text-emerald-400"></i>
-            <h3 class="text-xl font-bold">घर बैठे डॉक्युमेंट्स भेजें</h3>
-            <p class="text-xs text-slate-200">
-              आधार, फोटो या दस्तावेज व्हाट्सएप पर भेजकर समय बचाएं। फॉर्म भरते ही आपको रसीद भेज दी जाएगी।
-            </p>
-            <a href="https://wa.me/919350840070?text=Namaste,%20mujhe%20Smart%20CSC%20par%20apna%20document%20online%20submit%20karna%20hai." target="_blank" class="block w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 font-bold rounded-xl text-white shadow-lg transition">
-              <i class="fa-brands fa-whatsapp"></i> अभी व्हाट्सएप करें
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <div>
-        <span class="text-white font-bold text-sm">Smart CSC Gorakhpur</span> · Shop 1, Khati Chowk, Gorakhpur.
-        <div class="text-[11px] text-slate-500 mt-1">अधिकृत डिजिटल सेवा कॉमन सर्विस सेंटर। सभी सरकारी ट्रेडमार्क उनके संबंधित स्वामियों के हैं।</div>
-      </div>
-      <div class="flex items-center gap-4">
-        <a href="admin.html" class="hover:text-white transition"><i class="fa-solid fa-lock"></i> एडमिन लॉगिन</a>
-        <a href="#services" class="hover:text-white transition">सेवाएं</a>
-        <a href="tel:9350840070" class="text-emerald-400 font-semibold hover:underline">93508-40070</a>
+        <p class="font-display font-bold tracking-[0.18em] text-[clamp(1.2rem,4vw,3.4rem)] text-navy/40 -mt-1">
+          GORAKHPUR
+        </p>
       </div>
     </div>
   </footer>
 
-  <!-- Booking / Token Generation Modal -->
-  <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100">
-      <button onclick="closeBookingModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600 text-xl font-bold">
-        &times;
-      </button>
-
-      <div class="flex items-center gap-3 mb-5">
-        <div class="w-10 h-10 rounded-xl bg-cscblue-50 text-cscblue-600 flex items-center justify-center text-xl font-bold">
-          <i class="fa-solid fa-ticket"></i>
-        </div>
-        <div>
-          <h3 class="text-lg font-black text-slate-900">टोकन बुक करें / अपॉइंटमेंट</h3>
-          <p class="text-xs text-slate-500">स्मार्ट सीएससी केंद्र, खाती चौक गोरखपुर</p>
-        </div>
-      </div>
-
-      <form onsubmit="handleBookingSubmit(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">आपका नाम (Full Name) *</label>
-          <input type="text" id="custName" required placeholder="जैसे राहुल कुमार" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cscblue-600">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल नंबर (WhatsApp Number) *</label>
-          <input type="tel" id="custPhone" required placeholder="10 अंकों का मोबाइल नंबर" pattern="[0-9]{10}" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cscblue-600">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">चुनी गई सेवा (Selected Service)</label>
-          <select id="custService" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cscblue-600 font-semibold text-slate-800">
-            <option value="आय/जाति/निवास प्रमाण पत्र">आय / जाति / निवास प्रमाण पत्र</option>
-            <option value="नया पैन कार्ड (PAN)">नया पैन कार्ड (NSDL/UTI)</option>
-            <option value="पुलिस वेरिफिकेशन (चरित्र)">पुलिस वेरिफिकेशन (Character Certificate)</option>
-            <option value="आधार बैंकिंग / AEPS निकासी">आधार बैंकिंग / नकद निकासी</option>
-            <option value="बिजली बिल भुगतान">बिजली बिल भुगतान</option>
-            <option value="सरकारी नौकरी ऑनलाइन फॉर्म">सरकारी नौकरी / प्रवेश परीक्षा फॉर्म</option>
-            <option value="पासपोर्ट सेवा">पासपोर्ट ऑनलाइन आवेदन</option>
-            <option value="अन्य ऑनलाइन कार्य">अन्य ऑनलाइन कार्य</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">केंद्र पर आने का समय (Preferred Visit Date)</label>
-          <input type="date" id="custDate" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cscblue-600 text-slate-700">
-        </div>
-
-        <button type="submit" class="w-full bg-gradient-to-r from-cscblue-600 to-brand-700 text-white font-bold py-3 rounded-xl shadow-md hover:opacity-95 transition text-sm">
-          टोकन पुष्टि करें व व्हाट्सएप पर भेजें
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- JavaScript Application Logic -->
+  <!-- Application Script -->
   <script>
-    // Initial Services Data
-    const servicesData = [
+    // =========================================================================
+    // 1. CENTRALIZED FACTUAL BRAND CONFIGURATION
+    //    Replace logoUrl with your official SMART CSC PNG/SVG file path anytime.
+    // =========================================================================
+    const BRAND_CONFIG = {
+      name: 'SMART CSC GORAKHPUR',
+      shortName: 'SMART CSC',
+      type: 'Common Service Centre',
+      address: 'Office 01, Khati Chowk, Gorakhpur, Fatehabad, Haryana – 125047',
+      phoneDisplay: '93508-40070',
+      phoneHref: 'tel:+919350840070',
+      whatsappHref: 'https://wa.me/919350840070?text=Hello%20SMART%20CSC%20Gorakhpur%2C%20I%20would%20like%20assistance%20with%20a%20digital%20service.',
+      email: 'smartcsc4you@gmail.com',
+      representative: 'Suraj Katira',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Office+01+Khati+Chowk+Gorakhpur+Fatehabad+Haryana+125047',
+      logoUrl: '', // Optional: e.g. './assets/smart-csc-logo.png'
+    };
+
+    // Crisp Bespoke SVG Emblem (Used automatically if logoUrl is empty)
+    const BRAND_SVG = `
+      <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M24 4L41 12.5V25.5C41 35.1 33.7 42.4 24 45C14.3 42.4 7 35.1 7 25.5V12.5L24 4Z" fill="#0A2D62" stroke="#28A745" stroke-width="2.2"/>
+        <path d="M16 24.5L21.5 30L32.5 18" stroke="#F8FAFC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="24" cy="11" r="2" fill="#28A745"/>
+      </svg>`;
+
+    function renderLogoInto(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (BRAND_CONFIG.logoUrl) {
+        el.innerHTML = `<img src="${BRAND_CONFIG.logoUrl}" alt="${BRAND_CONFIG.name} Logo" class="w-full h-full object-contain p-1" />`;
+      } else {
+        el.innerHTML = BRAND_SVG;
+      }
+    }
+
+    // =========================================================================
+    // 2. SERVICES DATA MODEL (Supports Home Showcase + /services + /services/:slug)
+    // =========================================================================
+    const SERVICES_DATA = [
       {
-        id: '1',
-        title: 'आय, जाति व निवास प्रमाण पत्र',
-        cat: 'id',
-        badge: 'ई-डिस्ट्रिक्ट यूपी',
-        icon: 'fa-solid fa-file-contract',
-        desc: 'उत्तर प्रदेश सरकार के अधिकृत ई-डिस्ट्रिक्ट पोर्टल से मूल डिजिटल प्रमाण पत्र जारी कराएं।',
-        docs: 'आधार कार्ड, फोटो, राशन कार्ड / स्वप्रमाणित घोषणा',
-        fee: '₹50 कुल'
+        slug: 'digital-documents',
+        code: '01 / DOCS',
+        title: 'Digital Document Services',
+        shortDesc: 'Aadhaar assistance, PAN card services, Voter ID support, certificates, high-speed printing, scanning, and photocopy.',
+        heroTagline: 'Accurate documentation handled with clarity and care.',
+        overview: 'Essential identity and documentation tasks often fail due to minor formatting or upload errors. SMART CSC GORAKHPUR offers structured digital document preparation, verification checks, printing, and scanning under one roof.',
+        items: [
+          'Aadhaar-related assistance & print support',
+          'PAN card applications & corrections',
+          'Voter ID portal services',
+          'Income, Residence & Caste certificate assistance',
+          'Document formatting & PDF compilation',
+          'Color & B/W laser printing',
+          'High-resolution scanning & photocopy'
+        ],
+        requiredDocs: [
+          'Valid Identity Proof (e.g., Aadhaar / Voter ID / PAN as applicable)',
+          'Address Proof matching the application category',
+          'Recent passport-size photograph (if required by portal)',
+          'Active mobile number for OTP-based verification'
+        ],
+        workflow: [
+          { step: 'Check', detail: 'Verify document clarity, spelling consistency, and portal eligibility.' },
+          { step: 'Digitize', detail: 'Scan, resize, and format supporting files to portal specifications.' },
+          { step: 'Submit', detail: 'Complete online entry with confirmation preview before submission.' },
+          { step: 'Track', detail: 'Provide acknowledgment slip and digital status follow-up.' }
+        ],
+        faqs: [
+          { q: 'Can you help resize documents for specific portals?', a: 'Yes. We scan, compress, and format photos, signatures, and PDFs according to the exact portal guidelines.' },
+          { q: 'Do I receive a copy of my acknowledgment?', a: 'Yes, you receive printed and/or digital confirmation slips immediately upon submission.' }
+        ]
       },
       {
-        id: '2',
-        title: 'नया पैन कार्ड / सुधार (PAN)',
-        cat: 'id',
-        badge: 'NSDL / UTI',
-        icon: 'fa-solid fa-id-card',
-        desc: 'वयस्क व नाबालिग के लिए नया पैन कार्ड, नाम/जन्मदिन सुधार व खोया पैन दोबारा प्राप्त करें।',
-        docs: 'आधार कार्ड, 2 पासपोर्ट फोटो, मोबाइल नंबर',
-        fee: '₹150'
+        slug: 'government-applications',
+        code: '02 / GOV & PORTALS',
+        title: 'Application & Government Services',
+        shortDesc: 'Online applications, government portals, scholarships, admissions, competitive exam forms, and digital registrations.',
+        heroTagline: 'Navigate public and institutional portals without guesswork.',
+        overview: 'From welfare schemes to public service registrations, missing a deadline or attachment field can delay your request. Our desk ensures clean, timely, and verifiable portal submissions.',
+        items: [
+          'Citizen online applications & renewals',
+          'State & central government portal submissions',
+          'Scholarship form filing',
+          'Competitive examination registrations',
+          'Public welfare & scheme registrations',
+          'Grievance & status check assistance',
+          'Digital documentation archiving'
+        ],
+        requiredDocs: [
+          'Applicant ID & Family ID / Parivar Pehchan Patra (where applicable)',
+          'Bank passbook front page copy (for DBT-linked portals)',
+          'Relevant academic or eligibility certificates',
+          'Registered mobile number for real-time OTP alerts'
+        ],
+        workflow: [
+          { step: 'Consult', detail: 'Confirm portal requirements and active submission window.' },
+          { step: 'Prepare', detail: 'Organize documents and verify mandatory fields.' },
+          { step: 'File', detail: 'Execute accurate form entry with customer review.' },
+          { step: 'Deliver', detail: 'Hand over receipt and explain next steps or verification dates.' }
+        ],
+        faqs: [
+          { q: 'Can I check if a portal window is currently open?', a: 'Yes, contact us via phone or WhatsApp before visiting so we can confirm portal availability and required documents.' }
+        ]
       },
       {
-        id: '3',
-        title: 'पुलिस चरित्र प्रमाण पत्र (Character)',
-        cat: 'id',
-        badge: 'यूपी कॉप (CCTNS)',
-        icon: 'fa-solid fa-shield-halved',
-        desc: 'नौकरी, पासपोर्ट व ठेकेदारी के लिए उत्तर प्रदेश पुलिस से सत्यापित चरित्र प्रमाण पत्र।',
-        docs: 'आधार कार्ड, फोटो, प्रधान/पार्षद संस्तुति',
-        fee: '₹100 कुल'
+        slug: 'agriculture',
+        code: '03 / AGRI-TECH',
+        title: 'Agriculture Services',
+        shortDesc: 'Farmer registration, crop registration, Farmer ID assistance, and agriculture-focused online portal support.',
+        heroTagline: 'Digital support built for the backbone of Fatehabad & Gorakhpur.',
+        overview: 'Timely agricultural portal registration is critical during sowing and procurement cycles. We assist farmers in Gorakhpur and surrounding villages with accurate crop, land, and farmer portal entries.',
+        items: [
+          'Farmer portal registrations & updates',
+          'Seasonal crop registration support',
+          'Farmer ID / digital profile assistance',
+          'Agricultural scheme online applications',
+          'Bank & Aadhaar seeding status checks',
+          'Receipt & record printing'
+        ],
+        requiredDocs: [
+          'Aadhaar Card & linked active mobile number',
+          'Land record details (Jamabandi / Khewat / Khasra details as required)',
+          'Bank account details for direct benefit verification',
+          'Family ID / regional farmer registration ID if existing'
+        ],
+        workflow: [
+          { step: 'Verify', detail: 'Check land details, crop area, and mobile linkage.' },
+          { step: 'Register', detail: 'Enter seasonal crop or farmer portal details accurately.' },
+          { step: 'Confirm', detail: 'Review mapped land parcels with you on-screen.' },
+          { step: 'Print', detail: 'Provide stamped/printed acknowledgment for your records.' }
+        ],
+        faqs: [
+          { q: 'What details should I bring for crop registration?', a: 'Bring your Aadhaar card, bank passbook, active mobile phone, and accurate Khasra/Khewat land details.' }
+        ]
       },
       {
-        id: '4',
-        title: 'आधार बैंकिंग (AEPS) व निकासी',
-        cat: 'banking',
-        badge: 'DigiPay / NPCI',
-        icon: 'fa-solid fa-fingerprint',
-        desc: 'किसी भी बैंक खाते से फिंगरप्रिंट लगाकर पैसे निकालें, बैलेंस चेक करें व मिनी स्टेटमेंट पाएं।',
-        docs: 'आधार नंबर + बैंक खाता लिंक होना अनिवार्य',
-        fee: '₹0 (निःशुल्क)'
+        slug: 'education',
+        code: '04 / EDUCATION',
+        title: 'Education Services',
+        shortDesc: 'University admissions, college portals, scholarship filings, examination forms, and student documentation.',
+        heroTagline: 'Helping students submit error-free applications on time.',
+        overview: 'Students face tight admission and exam windows with complex document specifications. We provide focused support for college admissions, university forms, admit cards, and scholarship renewals.',
+        items: [
+          'University & college admission forms',
+          'Board & entrance examination applications',
+          'Post-matric & merit scholarship portals',
+          'Admit card & result printing',
+          'Student ID & certificate formatting',
+          'Migration & counselling registration support'
+        ],
+        requiredDocs: [
+          'Previous mark sheets & qualifying certificates',
+          'Passport photo & scanned signature on plain white paper',
+          'Category / Income / Residence certificates (if claiming quota/scholarship)',
+          'Active student email ID & mobile number'
+        ],
+        workflow: [
+          { step: 'Check', detail: 'Verify eligibility dates, fee structure, and document rules.' },
+          { step: 'Format', detail: 'Prepare crisp scans matching exact KB/pixel constraints.' },
+          { step: 'Preview', detail: 'Double-check marks, spelling, and course preferences.' },
+          { step: 'Archive', detail: 'Deliver printed form, fee receipt, and login reference.' }
+        ],
+        faqs: [
+          { q: 'Do you help with both fresh admissions and re-appear/exam forms?', a: 'Yes, we support fresh admissions, counselling registrations, scholarship renewals, and examination forms.' }
+        ]
       },
       {
-        id: '5',
-        title: 'बिजली बिल भुगतान व रसीद',
-        cat: 'utility',
-        badge: 'UPPCL Gorakhpur',
-        icon: 'fa-solid fa-bolt',
-        desc: 'पूर्वांचल विद्युत वितरण निगम (UPPCL) का ग्रामीण व शहरी बिजली बिल तुरंत जमा करें।',
-        docs: '10 अंकों का बिजली अकाउंट नंबर / पुराना बिल',
-        fee: 'बिल राशि'
-      },
-      {
-        id: '6',
-        title: 'सरकारी नौकरी फॉर्म व एडमिट कार्ड',
-        cat: 'jobs',
-        badge: 'SSC, UPSSSC, Railway',
-        icon: 'fa-solid fa-graduation-cap',
-        desc: 'सभी सरकारी नौकरियों, पुलिस भर्ती, टेट, रेलवे व प्रवेश परीक्षाओं का त्रुटिरहित फॉर्म।',
-        docs: 'शैक्षिक अंकपत्र, फोटो, हस्ताक्षर, आधार',
-        fee: '₹50 - ₹100'
+        slug: 'business-digital',
+        code: '05 / BUSINESS',
+        title: 'Business & Digital Services',
+        shortDesc: 'MSME-related assistance, business documentation, online filings, digital applications, and office printing support.',
+        heroTagline: 'Reliable digital infrastructure for local enterprises.',
+        overview: 'Local shops, traders, and emerging entrepreneurs need dependable digital support without leaving Gorakhpur. We handle Udyam/MSME registrations, business forms, and professional document printing.',
+        items: [
+          'MSME / Udyam registration assistance',
+          'Business portal registrations & updates',
+          'Commercial online forms & applications',
+          'Digital document preparation & PDF packs',
+          'Bulk printing, scanning & lamination support',
+          'Digital communication & consultancy'
+        ],
+        requiredDocs: [
+          'Proprietor Aadhaar & PAN Card',
+          'Business name, activity description & office address proof',
+          'Current or savings bank account details',
+          'Active mobile number & email address'
+        ],
+        workflow: [
+          { step: 'Assess', detail: 'Understand your business activity and portal requirement.' },
+          { step: 'Compile', detail: 'Prepare structured digital records and identity proofs.' },
+          { step: 'Execute', detail: 'Complete online submission with accuracy checks.' },
+          { step: 'Support', detail: 'Provide final certificates, prints, and ongoing update help.' }
+        ],
+        faqs: [
+          { q: 'Can small shops and self-employed workers get MSME registration support?', a: 'Yes. Bring your Aadhaar, PAN, and bank details and we will guide you through the complete digital registration.' }
+        ]
       }
     ];
 
-    // Render Services
-    function renderServices(list) {
-      const c = document.getElementById('servicesContainer');
-      c.innerHTML = list.map(s => `
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:shadow-md hover:border-cscblue-500 transition group flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-[11px] font-bold px-2.5 py-1 bg-white border border-slate-200 text-slate-700 rounded-md">${s.badge}</span>
-              <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-cscblue-600 flex items-center justify-center text-lg group-hover:bg-cscblue-600 group-hover:text-white transition">
-                <i class="${s.icon}"></i>
+    const PORTFOLIO_WORK = [
+      { category: 'Digital Services', title: 'Unified Citizen Document Desk', desc: 'End-to-end digital preparation, verification, and portal upload workflow.' },
+      { category: 'Documentation', title: 'Certificate & Identity Pack', desc: 'Structured scanning, PDF optimization, and error-checked application filing.' },
+      { category: 'Government Services', title: 'Public Portal Navigation', desc: 'Guided online submissions for state and central citizen services.' },
+      { category: 'Education', title: 'Student Admission & Exam Suite', desc: 'Accurate form filling, photo-signature sizing, and scholarship filing.' },
+      { category: 'Agriculture', title: 'Farmer & Crop Portal Support', desc: 'Timely seasonal crop registration and farmer digital record updates.' },
+      { category: 'Printing', title: 'High-Clarity Print & Scan Hub', desc: 'Sharp color/B&W documentation output, photocopy, and digital archiving.' },
+      { category: 'Business Services', title: 'Local Enterprise Digital Setup', desc: 'MSME/Udyam documentation assistance and commercial online forms.' },
+      { category: 'Technology', title: 'Digital-First ERP Workflow', desc: 'Organized request tracking, billing transparency, and status updates.' }
+    ];
+
+    const FAQS = [
+      {
+        q: 'What services does SMART CSC provide?',
+        a: 'SMART CSC GORAKHPUR provides Digital Document Services (Aadhaar, PAN, Voter, Certificates, Printing/Scanning), Application & Government Portal Services, Agriculture & Farmer Services, Education & Scholarship Forms, and Business/MSME Digital Assistance.'
+      },
+      {
+        q: 'Where is SMART CSC GORAKHPUR located?',
+        a: 'We are located at Office 01, Khati Chowk, Gorakhpur, Fatehabad, Haryana – 125047.'
+      },
+      {
+        q: 'How can I contact SMART CSC?',
+        a: 'You can call or WhatsApp us at 93508-40070, email smartcsc4you@gmail.com, or submit an enquiry directly through our Contact page.'
+      },
+      {
+        q: 'What documents should I bring before visiting?',
+        a: 'Typically, bring your original Aadhaar Card, active mobile phone (for OTP verification), relevant supporting certificates or land/academic records, and bank passbook if required. You can message us on WhatsApp beforehand to confirm exact documents.'
+      },
+      {
+        q: 'Can I track my application or receive updates digitally?',
+        a: 'Yes. We provide acknowledgment references upon submission and share status updates digitally via WhatsApp or phone, and you can also preview our Track page.'
+      },
+      {
+        q: 'Do you provide printing and scanning services?',
+        a: 'Yes. We offer high-quality color and black-and-white printing, scanning, photocopy, and document formatting tailored to online portal requirements.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. SHARED UI ICON & VISUAL HELPERS
+    // =========================================================================
+    const serviceIcons = {
+      'digital-documents': `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`,
+      'government-applications': `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>`,
+      'agriculture': `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+      'education': `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/></svg>`,
+      'business-digital': `<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`
+    };
+
+    // =========================================================================
+    // 4. HOME PAGE TEMPLATE (12-SECTION CINEMATIC STORYTELLING)
+    // =========================================================================
+    function renderHomePage() {
+      return `
+        <!-- 01. CINEMATIC HERO -->
+        <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden bg-obsidian">
+          <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+          <!-- Multi-layer Ambient Lighting -->
+          <div data-parallax="0.03" class="parallax-layer pointer-events-none absolute -top-32 -left-24 w-[540px] h-[540px] rounded-full bg-navy/45 blur-[130px]"></div>
+          <div data-parallax="-0.025" class="parallax-layer pointer-events-none absolute bottom-0 right-0 w-[460px] h-[460px] rounded-full bg-emeraldBrand/15 blur-[130px]"></div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <!-- Left Copy -->
+              <div class="lg:col-span-7 space-y-7" data-parallax="0.012">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass border border-emeraldBrand/30">
+                  <span class="w-2 h-2 rounded-full bg-emeraldBrand animate-pulse"></span>
+                  <span class="font-mono text-[11px] tracking-[0.2em] text-silverGray uppercase">COMMON SERVICE CENTRE · GORAKHPUR, HARYANA</span>
+                </div>
+
+                <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[0.98] text-white">
+                  YOUR DIGITAL<br/>SERVICES.<br/>
+                  <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-emeraldBrand to-emerald-300">SMARTER.</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-silverGray max-w-2xl leading-relaxed">
+                  A modern Common Service Centre delivering digital services, documentation, applications, printing, consultancy and technology solutions — faster, simpler and smarter.
+                </p>
+
+                <!-- 3 Hero CTAs -->
+                <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                  <a href="#services" onclick="navigateSection('services'); return false;" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-emeraldBrand hover:bg-emerald-500 text-white font-semibold text-sm shadow-[0_10px_30px_rgba(40,167,69,0.3)] hover:scale-[1.02] transition-all duration-300">
+                    <span>Explore Services</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                  </a>
+                  <a href="#/contact" onclick="navigate('#/contact'); return false;" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-navy hover:bg-navy/80 border border-white/15 text-white font-semibold text-sm transition-all duration-300">
+                    <span>Contact SMART CSC</span>
+                  </a>
+                  <a href="${BRAND_CONFIG.mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl glass hover:border-emeraldBrand/40 text-silverGray hover:text-white font-medium text-sm transition-all duration-300">
+                    <svg class="w-4 h-4 text-emeraldBrand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>Visit Our Centre</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right 3D Floating Digital Ecosystem Layer -->
+              <div class="lg:col-span-5 relative hidden sm:block" data-parallax="-0.02">
+                <div class="relative glass-strong rounded-3xl p-6 border border-white/15 shadow-2xl">
+                  <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                    <div>
+                      <p class="font-mono text-[10px] tracking-widest text-emeraldBrand uppercase">DIGITAL FRONT DOOR</p>
+                      <p class="font-display font-semibold text-white text-lg">SMART CSC INTERFACE</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-emeraldBrand/15 border border-emeraldBrand/30 font-mono text-[10px] text-emeraldBrand">ACTIVE DESK</span>
+                  </div>
+
+                  <!-- Abstract Floating Document Layers -->
+                  <div class="space-y-3">
+                    <div class="glass rounded-2xl p-4 flex items-center justify-between hover:border-emeraldBrand/40 transition-colors">
+                      <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-navy/80 flex items-center justify-center text-emeraldBrand">${serviceIcons['digital-documents']}</div>
+                        <div>
+                          <p class="text-sm font-semibold text-white">Document & ID Desk</p>
+                          <p class="text-xs text-silverGray">Verification · Formatting · Print</p>
+                        </div>
+                      </div>
+                      <span class="font-mono text-[10px] text-emeraldBrand">READY</span>
+                    </div>
+
+                    <div class="glass rounded-2xl p-4 flex items-center justify-between hover:border-emeraldBrand/40 transition-colors">
+                      <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-navy/80 flex items-center justify-center text-emeraldBrand">${serviceIcons['government-applications']}</div>
+                        <div>
+                          <p class="text-sm font-semibold text-white">Portal Submissions</p>
+                          <p class="text-xs text-silverGray">Gov · Education · Agriculture</p>
+                        </div>
+                      </div>
+                      <span class="font-mono text-[10px] text-silverGray">VERIFIED</span>
+                    </div>
+
+                    <div class="glass rounded-2xl p-4 flex items-center justify-between hover:border-emeraldBrand/40 transition-colors">
+                      <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-navy/80 flex items-center justify-center text-emeraldBrand">${serviceIcons['business-digital']}</div>
+                        <div>
+                          <p class="text-sm font-semibold text-white">Digital Status Updates</p>
+                          <p class="text-xs text-silverGray">Transparent Desk Communication</p>
+                        </div>
+                      </div>
+                      <span class="font-mono text-[10px] text-emeraldBrand">LIVE</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-silverGray">
+                    <span>Office 01, Khati Chowk</span>
+                    <span class="font-mono text-white">93508-40070</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <h3 class="font-extrabold text-base text-slate-900 group-hover:text-cscblue-700 transition">${s.title}</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${s.desc}</p>
-            <div class="mt-4 pt-4 border-t border-slate-200/60 text-xs">
-              <span class="text-slate-400 font-semibold block mb-0.5">आवश्यक दस्तावेज:</span>
-              <span class="text-slate-700 font-medium">${s.docs}</span>
+          </div>
+        </section>
+
+        <!-- 02. BRAND INTRODUCTION / ABOUT -->
+        <section id="about-intro" class="relative py-24 sm:py-32 bg-gradient-to-b from-obsidian via-midnight to-obsidian">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+              <div class="lg:col-span-5 reveal">
+                <p class="font-mono text-xs tracking-[0.25em] text-emeraldBrand uppercase mb-4">01 / WHO WE ARE</p>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight text-white leading-[1.06]">
+                  MORE THAN A CSC.<br/>
+                  <span class="text-silverGray">A DIGITAL SERVICE PARTNER.</span>
+                </h2>
+              </div>
+              <div class="lg:col-span-7 space-y-6 reveal">
+                <p class="text-lg text-silverGray leading-relaxed">
+                  <strong class="text-white">SMART CSC GORAKHPUR</strong> reimagines the neighborhood Common Service Centre as a structured, technology-driven service studio. Led by <span class="text-white font-medium">${BRAND_CONFIG.representative}</span>, we replace slow paperwork confusion with clean digital workflows, verified document handling, and clear communication.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  ${[
+                    ['Digital-First Workflow', 'Structured scanning, file sizing, and pre-submission accuracy checks.'],
+                    ['Transparent Communication', 'Clear explanation of required documents, timelines, and status.'],
+                    ['Modern Technology', 'Internal digital operations built to reduce manual errors and delays.'],
+                    ['Local Accessibility', 'Conveniently positioned at Khati Chowk, Gorakhpur, Fatehabad.']
+                  ].map(([title, desc]) => `
+                    <div class="glass rounded-2xl p-5 border border-white/10 hover:border-emeraldBrand/40 transition-colors">
+                      <div class="w-2 h-2 rounded-full bg-emeraldBrand mb-3"></div>
+                      <h3 class="font-display font-semibold text-white text-base mb-1">${title}</h3>
+                      <p class="text-xs text-silverGray leading-relaxed">${desc}</p>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="pt-2">
+                  <a href="#/about" onclick="navigate('#/about'); return false;" class="inline-flex items-center gap-2 text-sm font-semibold text-emeraldBrand hover:text-white transition-colors">
+                    <span>Read Our Full Story</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between">
-            <span class="text-xs font-bold text-emerald-700">${s.fee}</span>
-            <button onclick="openBookingModal('${s.title}')" class="text-xs font-bold text-cscblue-600 hover:text-cscblue-800 flex items-center gap-1">
-              आवेदन करें <i class="fa-solid fa-arrow-right text-[10px]"></i>
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
+        </section>
 
-    // Filter services
-    function filterServices(category) {
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        btn.classList.remove('bg-cscblue-600', 'text-white', 'border-cscblue-600');
-        btn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
-      });
-      event.target.classList.add('bg-cscblue-600', 'text-white', 'border-cscblue-600');
-      event.target.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
-
-      if (category === 'all') {
-        renderServices(servicesData);
-      } else {
-        renderServices(servicesData.filter(s => s.cat === category));
-      }
-    }
-
-    // Mock Token Lookup
-    function handleTokenSearch(e) {
-      e.preventDefault();
-      const val = document.getElementById('tokenInput').value.trim().toUpperCase();
-      const res = document.getElementById('trackerResult');
-      res.classList.remove('hidden');
-
-      // Sample mock records
-      const records = {
-        'CSC-1024': {
-          name: 'रमेश कुमार',
-          service: 'जाति प्रमाण पत्र (e-District)',
-          status: 'रेडी फॉर पिकअप (तैयार है)',
-          date: '02 नवंबर 2026',
-          badge: 'bg-emerald-100 text-emerald-800'
-        },
-        'CSC-2048': {
-          name: 'सुनील गुप्ता',
-          service: 'पैन कार्ड ऑनलाइन आवेदन',
-          status: 'प्रक्रिया में है (In-Progress)',
-          date: '04 नवंबर 2026',
-          badge: 'bg-amber-100 text-amber-800'
-        }
-      };
-
-      const found = records[val];
-      if (found) {
-        res.innerHTML = `
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700 uppercase">${val}</span>
-              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${found.badge}">${found.status}</span>
+        <!-- 03. SERVICES ECOSYSTEM & HORIZONTAL SHOWCASE -->
+        <section id="services" class="relative py-24 sm:py-32 bg-obsidian">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+              <div>
+                <p class="font-mono text-xs tracking-[0.25em] text-emeraldBrand uppercase mb-3">02 / SERVICE ECOSYSTEM</p>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">INTEGRATED DIGITAL CAPABILITIES.</h2>
+              </div>
+              <a href="#/services" onclick="navigate('#/services'); return false;" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass hover:border-emeraldBrand/50 text-sm font-semibold text-white transition-all">
+                <span>View Full Directory</span>
+                <svg class="w-4 h-4 text-emeraldBrand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
             </div>
-            <div class="text-sm font-black text-slate-900">${found.name}</div>
-            <div class="text-xs text-slate-600">${found.service} · आवेदन दिनांक: ${found.date}</div>
-            <div class="pt-2 text-[11px] text-emerald-700 font-semibold">
-              <i class="fa-solid fa-circle-check"></i> केंद्र पर आकर शॉप 1, खाती चौक से रसीद/दस्तावेज प्राप्त कर सकते हैं।
+
+            <!-- Interactive Horizontal Category Strip -->
+            <div class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-6 mb-6 reveal" aria-label="Service Categories Showcase">
+              ${['DIGITAL SERVICES', 'DOCUMENT SERVICES', 'EDUCATION', 'AGRICULTURE', 'GOVERNMENT SERVICES', 'BUSINESS SERVICES', 'PRINTING'].map((label, idx) => `
+                <button onclick="navigate('#/services')" class="shrink-0 px-4 py-2 rounded-full ${idx === 0 ? 'bg-emeraldBrand/20 border-emeraldBrand text-white' : 'glass border-white/10 text-silverGray hover:text-white'} border font-mono text-xs tracking-wider transition-all">
+                  ${label} →
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Immersive Tactile Service Panels -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${SERVICES_DATA.map((svc, idx) => `
+                <article
+                  onclick="navigate('#/services/${svc.slug}')"
+                  data-cursor="EXPLORE"
+                  class="tilt-card reveal group relative rounded-3xl glass p-7 flex flex-col justify-between cursor-pointer overflow-hidden ${idx === 0 ? 'md:col-span-2 lg:col-span-2 bg-gradient-to-br from-navy/40 to-obsidian' : ''}">
+                  <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-emeraldBrand/10 blur-2xl group-hover:bg-emeraldBrand/20 transition-all"></div>
+                  <div>
+                    <div class="flex items-center justify-between mb-6">
+                      <span class="font-mono text-xs text-emeraldBrand tracking-widest">${svc.code}</span>
+                      <div class="w-12 h-12 rounded-2xl bg-navy/70 border border-white/10 flex items-center justify-center text-white group-hover:scale-110 group-hover:text-emeraldBrand transition-all duration-300">
+                        ${serviceIcons[svc.slug]}
+                      </div>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-3 group-hover:text-emeraldBrand transition-colors">${svc.title}</h3>
+                    <p class="text-sm text-silverGray leading-relaxed mb-6">${svc.shortDesc}</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                      ${svc.items.slice(0, 4).map(it => `<span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-[11px] text-silverGray">${it}</span>`).join('')}
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                    <span class="text-xs font-semibold text-white group-hover:text-emeraldBrand transition-colors">Open Service Details</span>
+                    <span class="w-8 h-8 rounded-full glass flex items-center justify-center group-hover:bg-emeraldBrand group-hover:text-white transition-all">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </span>
+                  </div>
+                </article>
+              `).join('')}
             </div>
           </div>
-        `;
-      } else {
-        res.innerHTML = `
-          <div class="text-xs text-rose-600 font-bold flex items-center gap-2">
-            <i class="fa-solid fa-triangle-exclamation"></i> टोकन संख्या "${val}" नहीं मिला। कृपया अपने रसीद नंबर की जांच करें या कॉल करें 93508-40070।
+        </section>
+
+        <!-- 04. WHY SMART CSC & NON-NUMERIC TRUST STANDARDS -->
+        <section id="why-smart-csc" class="relative py-24 sm:py-32 bg-gradient-to-b from-obsidian via-midnight/70 to-obsidian">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+              <p class="font-mono text-xs tracking-[0.25em] text-emeraldBrand uppercase mb-3">03 / THE SMART ADVANTAGE</p>
+              <h2 class="font-display font-bold text-3xl sm:text-5xl text-white">WHY SMART CSC?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+              ${[
+                ['SMART', 'Technology-driven workflow', 'Structured digital verification and organized form handling from start to finish.'],
+                ['FAST', 'Efficient digital processing', 'Reduced turnaround friction through pre-checked documents and high-speed peripherals.'],
+                ['TRUSTED', 'Professional customer service', 'Honest guidance, transparent charges, and careful protection of your personal records.'],
+                ['LOCAL', 'Conveniently accessible in Gorakhpur', 'Right at Office 01, Khati Chowk — serving citizens across Gorakhpur and Fatehabad.'],
+                ['CONNECTED', 'Digital communication & updates', 'Seamless phone and WhatsApp coordination so you always know your next step.'],
+                ['PROFESSIONAL', 'Modern service environment', 'A calm, well-equipped digital desk built for accuracy rather than rushed crowds.']
+              ].map(([tag, sub, desc]) => `
+                <div class="reveal glass rounded-3xl p-7 border border-white/10 hover:border-emeraldBrand/40 transition-all">
+                  <span class="font-mono text-xs tracking-[0.22em] text-emeraldBrand uppercase">${tag}</span>
+                  <h3 class="font-display font-bold text-xl text-white mt-2 mb-2">${sub}</h3>
+                  <p class="text-sm text-silverGray leading-relaxed">${desc}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Qualitative Service Commitments (Zero Fake Numbers) -->
+            <div class="reveal glass-strong rounded-3xl p-8 sm:p-10 border border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+              <div>
+                <p class="font-display font-bold text-2xl sm:text-3xl text-white">DIGITAL-FIRST</p>
+                <p class="font-mono text-[11px] tracking-widest text-emeraldBrand mt-2 uppercase">Workflow Standard</p>
+              </div>
+              <div>
+                <p class="font-display font-bold text-2xl sm:text-3xl text-white">MULTI-SECTOR</p>
+                <p class="font-mono text-[11px] tracking-widest text-emeraldBrand mt-2 uppercase">Service Coverage</p>
+              </div>
+              <div>
+                <p class="font-display font-bold text-2xl sm:text-3xl text-white">TRANSPARENT</p>
+                <p class="font-mono text-[11px] tracking-widest text-emeraldBrand mt-2 uppercase">Guidance & Billing</p>
+              </div>
+              <div>
+                <p class="font-display font-bold text-2xl sm:text-3xl text-white">DIRECT</p>
+                <p class="font-mono text-[11px] tracking-widest text-emeraldBrand mt-2 uppercase">Status Communication</p>
+              </div>
+            </div>
           </div>
-        `;
-      }
-    }
+        </section>
 
-    // Modal Control
-    function openBookingModal(serviceName) {
-      if (serviceName) {
-        const sel = document.getElementById('custService');
-        for (let i = 0; i < sel.options.length; i++) {
-          if (sel.options[i].value.includes(serviceName) || serviceName.includes(sel.options[i].value)) {
-            sel.selectedIndex = i;
-            break;
-          }
-        }
-      }
-      document.getElementById('bookingModal').classList.remove('hidden');
-    }
+        <!-- 05. DIGITAL EXPERIENCE ECOSYSTEM -->
+        <section id="ecosystem" class="relative py-24 sm:py-32 bg-obsidian overflow-hidden">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="max-w-3xl mb-14 reveal">
+              <p class="font-mono text-xs tracking-[0.25em] text-emeraldBrand uppercase mb-3">04 / CONNECTED ARCHITECTURE</p>
+              <h2 class="font-display font-bold text-3xl sm:text-5xl text-white leading-tight">
+                ONE PLACE.<br/>MANY DIGITAL POSSIBILITIES.
+              </h2>
+            </div>
 
-    function closeBookingModal() {
-      document.getElementById('bookingModal').classList.add('hidden');
-    }
+            <!-- Animated Connected Nodes -->
+            <div class="relative glass-strong rounded-3xl p-6 sm:p-12 border border-white/10 reveal">
+              <svg class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 1000 320" fill="none">
+                <path d="M140 160 C 260 60, 380 60, 500 160 S 740 260, 860 160" stroke="#28A745" stroke-width="2" class="svg-flow"/>
+                <path d="M140 160 C 260 260, 380 260, 500 160 S 740 60, 860 160" stroke="#0A2D62" stroke-width="2.5" class="svg-flow"/>
+              </svg>
 
-    function handleBookingSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('custName').value;
-      const phone = document.getElementById('custPhone').value;
-      const service = document.getElementById('custService').value;
-      const date = document.getElementById('custDate').value || 'आज / जल्द से जल्द';
+              <div class="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
+                ${[
+                  ['Customer', 'Walk-in or WhatsApp'],
+                  ['Documents', 'Scan & Format'],
+                  ['Application', 'Verified Entry'],
+                  ['Payment', 'Transparent Receipt'],
+                  ['Printing', 'Instant Output'],
+                  ['Communication', 'Direct Alerts'],
+                  ['Status', 'Tracked Delivery']
+                ].map(([node, sub], i) => `
+                  <div class="glass rounded-2xl p-4 text-center border ${i === 3 ? 'border-emeraldBrand/50 bg-navy/50' : 'border-white/10'} hover:-translate-y-1.5 transition-transform">
+                    <span class="font-mono text-[10px] text-emeraldBrand">0${i + 1}</span>
+                    <p class="font-display font-bold text-white text-sm mt-1">${node}</p>
+                    <p class="text-[11px] text-silverGray mt-1">${sub}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
 
-      const token = 'CSC-' + Math.floor(1000 + Math.random() * 9000);
+        <!-- 06. CUSTOMER JOURNEY (4-STEP TIMELINE) -->
+        <section id="process" class="relative py-24 sm:py-32 bg-gradient-to-b from-obsidian via-midnight/60 to-obsidian">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+              <p class="font-mono text-xs tracking-[0.25em] text-emeraldBrand uppercase mb-3">05 / HOW IT WORKS</p>
+              <h2 class="font-display font-bold text-3xl sm:text-5xl text-white">FOUR SIMPLE STEPS.</h2>
+            </div>
 
-      // Create WhatsApp URL
-      const msg = encodeURIComponent(
-        `*नमस्ते Smart CSC Gorakhpur!*\n\n` +
-        `मैंने वेबसाइट से नया टोकन लिया है:\n` +
-        `• *टोकन संख्या:* ${token}\n` +
-        `• *नाम:* ${name}\n` +
-        `• *फोन:* ${phone}\n` +
-        `• *सेवा:* ${service}\n` +
-        `• *आने की तारीख:* ${date}\n\n` +
-        `कृपया मेरे आवेदन की पुष्टि करें।`
-      );
+            <div class="relative grid grid-cols-1 md:grid-cols-4 gap-6">
+              <!-- Connecting Line Desktop -->
+              <div class="hidden md:block absolute top-10 left-12 right-12 h-[2px] bg-gradient-to-r from-navy via-emeraldBrand to-navy opacity-60"></div>
 
-      closeBookingModal();
-      window.open(`https://wa.me/919350840070?text=${msg}`, '_blank');
-      alert(`धन्यवाद ${name}! आपका अस्थायी टोकन नंबर है: ${token}। अब व्हाट्सएप विंडो खुल रही है।`);
-    }
+              ${[
+                ['01', 'CONNECT', 'Visit Office 01 at Khati Chowk, call 93508-40070, or message us on WhatsApp.'],
+                ['02', 'SUBMIT', 'Share the required documents and basic details for an upfront verification check.'],
+                ['03', 'PROCESS', 'SMART CSC prepares, formats, and submits your digital request accurately.'],
+                ['04', 'COMPLETE', 'Receive your printed receipt, final document, and digital confirmation updates.']
+              ].map(([num, title, desc]) => `
+                <div class="reveal relative glass rounded-3xl p-7 border border-white/10 hover:border-emeraldBrand/45 transition-all">
+                  <div class="w-12 h-12 rounded-2xl bg-navy border border-emeraldBrand/50 flex items-center justify-center font-mono font-bold text-emeraldBrand text-base mb-5 relative z-10 shadow-lg">
+                    ${num}
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-white mb-2">${title}</h3>
+                  <p class="text-sm text-silverGray leading-relaxed">${desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
 
-    // Initialize
-    window.onload = () => {
-      renderServices(servicesData);
-    };
-  </script>
-</body>
-</html>
+        <!-- 07. TECHNOLOGY & ANONYMIZED ERP SHOWCASE -->
+        <section id="technology" class="relative py-24 sm:py-32 bg-obsidian">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div class="lg:col-span-5 space-y-6 reveal">
+                <p class="font-mono text-xs tracking-[0.25em] text-emeraldBrand uppercase">06 / TECHNOLOGY INFRASTRUCTURE</p>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white leading-tight">
+                  BUILT AROUND<br/>DIGITAL-FIRST SERVICE.
+                </h2>
+                <p class="text-silverGray leading-relaxed">
+                  Powering smarter operations internally means faster clarity for you. Our digital desk pairs structured request tracking with cloud-organized records, billing transparency, and instant status communication.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  ${['Cloud Workflows', 'Document Archiving', 'Billing Records', 'Status Tracking', 'Digital Alerts'].map(tag => `
+                    <span class="px-3 py-1.5 rounded-xl glass text-xs font-mono text-silverGray border border-white/10">${tag}</span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Anonymized Interactive ERP Preview Frame -->
+              <div class="lg:col-span-7 reveal">
+                <div class="glass-strong rounded-3xl border border-white/15 overflow-hidden shadow-2xl">
+                  <!-- Browser Bar -->
+                  <div class="flex items-center justify-between px-5 py-3.5 bg-midnight/90 border-b border-white/10">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-rose-500/70"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-amber-400/70"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-emeraldBrand/80"></span>
+                    </div>
+                    <span class="font-mono text-[10px] text-silverGray tracking-wider">POWERING SMARTER OPERATIONS · ANONYMIZED UI PREVIEW</span>
+                  </div>
+
+                  <!-- ERP Tabs -->
+                  <div class="p-5 sm:p-7">
+                    <div class="flex flex-wrap gap-2 mb-6" id="erp-tabs">
+                      ${['Dashboard', 'Applications', 'Documents', 'Billing & Status'].map((tab, i) => `
+                        <button onclick="switchErpTab(${i})" class="erp-tab px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all ${i === 0 ? 'bg-emeraldBrand text-white font-semibold' : 'glass text-silverGray hover:text-white'}">
+                          ${tab}
+                        </button>
+                      `).join('')}
+                    </div>
+
+                    <div id="erp-panel" class="space-y-4">
+                      <!-- Rendered by switchErpTab(0) -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08. PORTFOLIO / WORK -->
