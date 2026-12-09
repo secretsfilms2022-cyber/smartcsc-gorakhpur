@@ -998,3 +998,750 @@ Complete Website Code (index.html)
         </section>
 
         <!-- 08. PORTFOLIO / WORK -->
+        <section id="work" class="relative py-24 sm:py-32 bg-gradient-to-b from-obsidian via-midnight/50 to-obsidian">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+              <div>
+                <p class="font-mono text-xs tracking-[0.25em] text-emeraldBrand uppercase mb-3">07 / CAPABILITY MATRIX</p>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white">DIGITAL WORK & SOLUTIONS.</h2>
+              </div>
+              <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                ${['All', 'Digital Services', 'Government Services', 'Education', 'Agriculture', 'Printing'].map((cat, idx) => `
+                  <button onclick="filterPortfolio('${cat}', this)" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${idx === 0 ? 'bg-emeraldBrand text-white' : 'glass text-silverGray hover:text-white'}">${cat}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${renderPortfolioCards('All')}
+            </div>
+          </div>
+        </section>
+
+        <!-- 09. SERVICE TRUST STANDARDS & FAQ -->
+        <section id="faq" class="relative py-24 sm:py-32 bg-obsidian">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <!-- Trust Standards (Replaces fake testimonials per strict guideline) -->
+            <div class="glass rounded-3xl p-8 sm:p-10 border border-white/10 mb-20 reveal">
+              <p class="font-mono text-xs tracking-[0.25em] text-emeraldBrand uppercase mb-2">OUR SERVICE COMMITMENT</p>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mb-6">Built on Clarity, Accuracy & Respect for Your Time.</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-silverGray">
+                <div class="border-l-2 border-emeraldBrand pl-4">
+                  <p class="text-white font-semibold mb-1">Pre-Submission Review</p>
+                  <p>Every name, number, and attached scan is verified with you before final portal upload.</p>
+                </div>
+                <div class="border-l-2 border-navy pl-4">
+                  <p class="text-white font-semibold mb-1">Document Privacy</p>
+                  <p>Your identity and application records are handled strictly for your requested service.</p>
+                </div>
+                <div class="border-l-2 border-emeraldBrand pl-4">
+                  <p class="text-white font-semibold mb-1">Dedicated Local Desk</p>
+                  <p>Direct accountability in Gorakhpur—no automated runaround when you need follow-up.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="text-center mb-12 reveal">
+              <p class="font-mono text-xs tracking-[0.25em] text-emeraldBrand uppercase mb-3">08 / QUESTIONS ANSWERED</p>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">FREQUENTLY ASKED QUESTIONS</h2>
+            </div>
+            <div class="space-y-3 reveal" id="faq-list">
+              ${FAQS.map((item, i) => `
+                <div class="glass rounded-2xl border border-white/10 overflow-hidden">
+                  <button onclick="toggleFaq(${i})" aria-expanded="false" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 text-white font-semibold text-sm sm:text-base hover:text-emeraldBrand transition-colors">
+                    <span>${item.q}</span>
+                    <svg id="faq-icon-${i}" class="w-5 h-5 shrink-0 text-emeraldBrand transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                  </button>
+                  <div id="faq-ans-${i}" class="hidden px-6 pb-5 text-sm text-silverGray leading-relaxed border-t border-white/5 pt-3">
+                    ${item.a}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- 10 & 11. CONTACT + LOCATION -->
+        ${renderContactSectionHtml()}
+      `;
+    }
+
+    function renderPortfolioCards(filterCat) {
+      const items = filterCat === 'All' ? PORTFOLIO_WORK : PORTFOLIO_WORK.filter(w => w.category === filterCat);
+      return items.map(item => `
+        <div data-cursor="VIEW" onclick="navigate('#/services')" class="reveal group glass rounded-3xl p-6 border border-white/10 hover:border-emeraldBrand/45 flex flex-col justify-between min-h-[220px] cursor-pointer relative overflow-hidden transition-all">
+          <div class="absolute inset-0 bg-gradient-to-br from-navy/30 via-transparent to-emeraldBrand/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="relative z-10">
+            <span class="font-mono text-[10px] tracking-widest text-emeraldBrand uppercase">${item.category}</span>
+            <h3 class="font-display font-bold text-lg text-white mt-2 mb-2 group-hover:translate-x-1 transition-transform">${item.title}</h3>
+            <p class="text-xs text-silverGray leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="relative z-10 pt-4 flex items-center justify-between text-xs text-white/80">
+            <span>Explore Category</span>
+            <svg class="w-4 h-4 text-emeraldBrand group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderContactSectionHtml() {
+      return `
+        <section id="contact" class="relative py-24 sm:py-32 bg-gradient-to-b from-obsidian to-midnight">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+              <!-- Left Info + Location Card -->
+              <div class="lg:col-span-5 space-y-8 reveal">
+                <div>
+                  <p class="font-mono text-xs tracking-[0.25em] text-emeraldBrand uppercase mb-3">09 / CONNECT WITH US</p>
+                  <h2 class="font-display font-bold text-4xl sm:text-5xl text-white">LET'S GET IT DONE.</h2>
+                  <p class="text-silverGray mt-4 leading-relaxed">
+                    Visit our centre in Gorakhpur or send your service enquiry below for quick guidance on documents and availability.
+                  </p>
+                </div>
+
+                <div class="glass-strong rounded-3xl p-6 border border-white/10 space-y-4">
+                  <div>
+                    <p class="font-mono text-[10px] tracking-widest text-emeraldBrand uppercase">Address</p>
+                    <p class="text-white font-medium mt-1">${BRAND_CONFIG.address}</p>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div>
+                      <p class="font-mono text-[10px] tracking-widest text-emeraldBrand uppercase">Phone / WhatsApp</p>
+                      <a href="${BRAND_CONFIG.phoneHref}" class="text-white font-mono text-sm hover:text-emeraldBrand transition-colors">${BRAND_CONFIG.phoneDisplay}</a>
+                    </div>
+                    <div>
+                      <p class="font-mono text-[10px] tracking-widest text-emeraldBrand uppercase">Email</p>
+                      <a href="mailto:${BRAND_CONFIG.email}" class="text-white text-sm hover:text-emeraldBrand transition-colors">${BRAND_CONFIG.email}</a>
+                    </div>
+                  </div>
+
+                  <!-- Action Buttons -->
+                  <div class="grid grid-cols-2 gap-3 pt-3">
+                    <a href="${BRAND_CONFIG.phoneHref}" class="py-2.5 px-4 rounded-xl bg-navy hover:bg-navy/80 border border-white/15 text-center text-xs font-semibold text-white transition-all">Call Now</a>
+                    <a href="${BRAND_CONFIG.whatsappHref}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-emeraldBrand hover:bg-emerald-500 text-center text-xs font-semibold text-white transition-all">WhatsApp</a>
+                    <a href="mailto:${BRAND_CONFIG.email}" class="py-2.5 px-4 rounded-xl glass hover:border-emeraldBrand/40 text-center text-xs font-semibold text-white transition-all">Email Us</a>
+                    <a href="${BRAND_CONFIG.mapsUrl}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl glass hover:border-emeraldBrand/40 text-center text-xs font-semibold text-emeraldBrand transition-all">Get Directions</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Glass Contact Form -->
+              <div class="lg:col-span-7 reveal">
+                <form onsubmit="handleContactSubmit(event)" class="glass-strong rounded-3xl p-7 sm:p-10 border border-white/15 space-y-5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label for="c-name" class="block font-mono text-[11px] text-silverGray uppercase mb-2">Full Name *</label>
+                      <input id="c-name" type="text" required placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 text-white text-sm focus:outline-none focus:border-emeraldBrand transition-colors" />
+                    </div>
+                    <div>
+                      <label for="c-mobile" class="block font-mono text-[11px] text-silverGray uppercase mb-2">Mobile Number *</label>
+                      <input id="c-mobile" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 text-white text-sm focus:outline-none focus:border-emeraldBrand transition-colors" />
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label for="c-email" class="block font-mono text-[11px] text-silverGray uppercase mb-2">Email (Optional)</label>
+                      <input id="c-email" type="email" placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 text-white text-sm focus:outline-none focus:border-emeraldBrand transition-colors" />
+                    </div>
+                    <div>
+                      <label for="c-service" class="block font-mono text-[11px] text-silverGray uppercase mb-2">Service Required *</label>
+                      <select id="c-service" required class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 text-white text-sm focus:outline-none focus:border-emeraldBrand transition-colors">
+                        <option value="">Select a category</option>
+                        ${SERVICES_DATA.map(s => `<option value="${s.title}">${s.title}</option>`).join('')}
+                        <option value="Printing / Scanning">Printing / Scanning / Photocopy</option>
+                        <option value="Other Digital Assistance">Other Digital Assistance</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="c-msg" class="block font-mono text-[11px] text-silverGray uppercase mb-2">Message / Requirement *</label>
+                    <textarea id="c-msg" rows="4" required placeholder="Briefly describe the service or document assistance you need..." class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 text-white text-sm focus:outline-none focus:border-emeraldBrand transition-colors"></textarea>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                    <button type="submit" class="px-8 py-3.5 rounded-xl bg-emeraldBrand hover:bg-emerald-500 text-white font-semibold text-sm tracking-wide shadow-lg hover:shadow-emeraldBrand/25 transition-all">
+                      SEND REQUEST →
+                    </button>
+                    <p id="contact-status" class="text-xs font-mono text-emeraldBrand hidden"></p>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 5. DEDICATED SUB-PAGES (/services, /services/:slug, /about, /track, /contact, /privacy, /terms)
+    // =========================================================================
+    function renderServicesDirectoryPage() {
+      return `
+        <section class="pt-36 pb-24 max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="max-w-3xl mb-12 reveal">
+            <p class="font-mono text-xs tracking-[0.25em] text-emeraldBrand uppercase mb-3">FULL SERVICE DIRECTORY</p>
+            <h1 class="font-display font-bold text-4xl sm:text-6xl text-white">ALL DIGITAL SERVICES.</h1>
+            <p class="text-silverGray mt-4 text-lg">Explore our core service categories or filter by keyword to find the assistance you need at SMART CSC GORAKHPUR.</p>
+            <input type="search" oninput="filterDirectory(this.value)" placeholder="Search services (e.g., PAN, Scholarship, Crop, MSME, Print)..." class="mt-6 w-full max-w-lg px-5 py-3.5 rounded-2xl glass border border-white/15 text-white text-sm focus:outline-none focus:border-emeraldBrand" />
+          </div>
+
+          <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${SERVICES_DATA.map(s => `
+              <div class="dir-card glass-strong rounded-3xl p-8 border border-white/10 hover:border-emeraldBrand/45 transition-all flex flex-col justify-between" data-search="${(s.title + ' ' + s.items.join(' ')).toLowerCase()}">
+                <div>
+                  <div class="flex items-center justify-between mb-5">
+                    <span class="font-mono text-xs text-emeraldBrand">${s.code}</span>
+                    <div class="text-emeraldBrand">${serviceIcons[s.slug]}</div>
+                  </div>
+                  <h2 class="font-display font-bold text-2xl text-white mb-2">${s.title}</h2>
+                  <p class="text-sm text-silverGray mb-5">${s.shortDesc}</p>
+                  <ul class="space-y-2 mb-6">
+                    ${s.items.map(i => `<li class="flex items-center gap-2 text-xs text-white/90"><span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span>${i}</li>`).join('')}
+                  </ul>
+                </div>
+                <button onclick="navigate('#/services/${s.slug}')" class="w-full py-3 rounded-xl bg-navy hover:bg-emeraldBrand text-white text-xs font-semibold transition-colors">
+                  View Checklist & Workflow →
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderServiceDetailPage(slug) {
+      const svc = SERVICES_DATA.find(s => s.slug === slug) || SERVICES_DATA[0];
+      const related = SERVICES_DATA.filter(s => s.slug !== svc.slug).slice(0, 3);
+      return `
+        <section class="pt-36 pb-24 max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+          <!-- Hero -->
+          <div class="glass-strong rounded-3xl p-8 sm:p-12 border border-white/15 relative overflow-hidden">
+            <div class="max-w-3xl relative z-10">
+              <a href="#/services" onclick="navigate('#/services'); return false;" class="inline-flex items-center gap-2 font-mono text-xs text-silverGray hover:text-emeraldBrand mb-6">← BACK TO ALL SERVICES</a>
+              <p class="font-mono text-xs tracking-widest text-emeraldBrand uppercase mb-2">${svc.code}</p>
+              <h1 class="font-display font-bold text-3xl sm:text-5xl text-white mb-4">${svc.title}</h1>
+              <p class="text-lg text-silverGray leading-relaxed">${svc.heroTagline}</p>
+            </div>
+          </div>
+
+          <!-- Overview & Provided List -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-7 space-y-6">
+              <h2 class="font-display font-bold text-2xl text-white">Service Overview</h2>
+              <p class="text-silverGray leading-relaxed">${svc.overview}</p>
+              <h3 class="font-display font-bold text-xl text-white pt-4">What We Provide</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${svc.items.map(it => `<div class="glass rounded-xl p-4 text-sm text-white flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-emeraldBrand shrink-0"></span><span>${it}</span></div>`).join('')}
+              </div>
+            </div>
+
+            <!-- Required Documents -->
+            <div class="lg:col-span-5">
+              <div class="glass-strong rounded-3xl p-7 border border-emeraldBrand/30 space-y-4">
+                <p class="font-mono text-xs text-emeraldBrand uppercase tracking-widest">GENERAL GUIDANCE</p>
+                <h3 class="font-display font-bold text-xl text-white">Typical Required Documents</h3>
+                <ul class="space-y-3 text-sm text-silverGray">
+                  ${svc.requiredDocs.map(d => `<li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>${d}</span></li>`).join('')}
+                </ul>
+                <p class="text-[11px] text-silverGray/80 pt-2 border-t border-white/10">Exact requirements vary by portal. Confirm via WhatsApp before visiting.</p>
+                <a href="${BRAND_CONFIG.whatsappHref}" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-emeraldBrand hover:bg-emerald-500 text-center text-xs font-semibold text-white transition-all">Confirm Documents on WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expected Workflow -->
+          <div>
+            <h2 class="font-display font-bold text-2xl text-white mb-6">Expected Desk Workflow</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${svc.workflow.map((w, i) => `
+                <div class="glass rounded-2xl p-6 border border-white/10">
+                  <span class="font-mono text-xs text-emeraldBrand">STEP 0${i + 1}</span>
+                  <h4 class="font-display font-bold text-lg text-white mt-1 mb-2">${w.step}</h4>
+                  <p class="text-xs text-silverGray leading-relaxed">${w.detail}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Service Specific FAQ & Related -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="space-y-4">
+              <h3 class="font-display font-bold text-xl text-white">Service FAQ</h3>
+              ${svc.faqs.map(f => `
+                <div class="glass rounded-2xl p-5 border border-white/10">
+                  <p class="font-semibold text-white text-sm mb-2">${f.q}</p>
+                  <p class="text-xs text-silverGray leading-relaxed">${f.a}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="space-y-4">
+              <h3 class="font-display font-bold text-xl text-white">Related Categories</h3>
+              <div class="space-y-3">
+                ${related.map(r => `
+                  <button onclick="navigate('#/services/${r.slug}')" class="w-full text-left glass rounded-2xl p-4 border border-white/10 hover:border-emeraldBrand/40 flex items-center justify-between transition-all">
+                    <span class="text-sm font-semibold text-white">${r.title}</span>
+                    <span class="text-emeraldBrand text-xs font-mono">OPEN →</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAboutPage() {
+      return `
+        <section class="pt-36 pb-24 max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
+          <div class="reveal">
+            <p class="font-mono text-xs tracking-[0.25em] text-emeraldBrand uppercase mb-3">ABOUT SMART CSC GORAKHPUR</p>
+            <h1 class="font-display font-bold text-4xl sm:text-6xl text-white leading-tight">DIGITAL SERVICES MADE SIMPLER.</h1>
+          </div>
+          <div class="glass-strong rounded-3xl p-8 sm:p-10 border border-white/10 space-y-6 text-silverGray leading-relaxed reveal">
+            <p>
+              <strong class="text-white">SMART CSC GORAKHPUR</strong> is a modern Common Service Centre situated at <span class="text-white">${BRAND_CONFIG.address}</span>, represented by <span class="text-white">${BRAND_CONFIG.representative}</span>.
+            </p>
+            <p>
+              Our focus is straightforward: citizens, students, farmers, and local business owners deserve a digital service desk that operates with professionalism, accuracy, and speed. Rather than treating online applications and documentation as hurried tasks, we apply structured digital workflows to verify details before submission and keep you informed afterward.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              <div class="glass rounded-2xl p-5"><p class="font-display font-bold text-white mb-1">Clarity</p><p class="text-xs">Clear document checklists before you start.</p></div>
+              <div class="glass rounded-2xl p-5"><p class="font-display font-bold text-white mb-1">Technology</p><p class="text-xs">Modern scanning, printing, and record tracking.</p></div>
+              <div class="glass rounded-2xl p-5"><p class="font-display font-bold text-white mb-1">Accessibility</p><p class="text-xs">Central Khati Chowk location + WhatsApp desk.</p></div>
+            </div>
+          </div>
+          <div>
+            <a href="#/contact" onclick="navigate('#/contact'); return false;" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emeraldBrand text-white font-semibold text-sm">Visit or Contact Us →</a>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTrackPage() {
+      return `
+        <section class="pt-36 pb-24 max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
+          <div class="text-center space-y-3 reveal">
+            <p class="font-mono text-xs tracking-[0.25em] text-emeraldBrand uppercase">APPLICATION STATUS PORTAL</p>
+            <h1 class="font-display font-bold text-3xl sm:text-5xl text-white">TRACK YOUR REQUEST.</h1>
+            <p class="text-silverGray text-sm max-w-xl mx-auto">Enter your SMART CSC acknowledgment reference or try the anonymized preview ID <code class="px-2 py-0.5 rounded bg-navy text-emeraldBrand font-mono">CSC-DEMO-01</code> to preview the tracking interface.</p>
+          </div>
+
+          <form onsubmit="handleTrackLookup(event)" class="glass-strong rounded-3xl p-6 sm:p-8 border border-white/15 flex flex-col sm:flex-row gap-3 reveal">
+            <input id="track-input" type="text" required placeholder="Enter Reference ID (e.g. CSC-DEMO-01)" class="flex-1 px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-white font-mono text-sm focus:outline-none focus:border-emeraldBrand" />
+            <button type="submit" class="px-7 py-3.5 rounded-xl bg-emeraldBrand hover:bg-emerald-500 text-white font-semibold text-sm transition-all">CHECK STATUS</button>
+          </form>
+
+          <div id="track-result" class="hidden glass rounded-3xl p-7 border border-emeraldBrand/35 space-y-4"></div>
+        </section>
+      `;
+    }
+
+    function renderLegalPage(type) {
+      const isPrivacy = type === 'privacy';
+      return `
+        <section class="pt-36 pb-24 max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
+          <div>
+            <p class="font-mono text-xs tracking-[0.25em] text-emeraldBrand uppercase mb-2">LEGAL INFORMATION</p>
+            <h1 class="font-display font-bold text-3xl sm:text-5xl text-white">${isPrivacy ? 'Privacy Policy' : 'Terms & Conditions'}</h1>
+          </div>
+          <div class="glass-strong rounded-3xl p-8 border border-white/10 space-y-5 text-sm text-silverGray leading-relaxed">
+            ${isPrivacy ? `
+              <p><strong class="text-white">SMART CSC GORAKHPUR</strong> respects the privacy of every citizen and visitor. Information shared through our enquiry forms, WhatsApp contact, or service desk is used solely to guide, prepare, and process the specific digital service you request.</p>
+              <p>We do not sell or publish customer identity records. Sensitive documents submitted for portal applications are handled solely for completing authorized submissions.</p>
+              <p>For privacy questions, contact <span class="text-white">${BRAND_CONFIG.email}</span> or call <span class="text-white">${BRAND_CONFIG.phoneDisplay}</span>.</p>
+            ` : `
+              <p>Services provided by <strong class="text-white">SMART CSC GORAKHPUR</strong> (Office 01, Khati Chowk, Gorakhpur, Fatehabad, Haryana – 125047) are subject to portal availability, official government/institutional rules, and accurate customer-supplied documentation.</p>
+              <p>Customers are requested to verify all entered spellings, dates, and attachments during the pre-submission review before final filing. Approval timelines on external government or university portals are governed by the respective issuing authorities.</p>
+            `}
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 6. ROUTER, TRANSITIONS & INTERACTIVITY
+    // =========================================================================
+    function getRoute() {
+      return window.location.hash || '#/';
+    }
+
+    function navigate(hash) {
+      if (getRoute() === hash) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const veil = document.getElementById('page-veil');
+      veil.classList.add('active');
+      setTimeout(() => {
+        window.location.hash = hash;
+        renderCurrentRoute();
+        window.scrollTo(0, 0);
+        setTimeout(() => veil.classList.remove('active'), 180);
+      }, 240);
+    }
+
+    function navigateSection(sectionId) {
+      if (getRoute() !== '#/' && getRoute() !== '') {
+        navigate('#/');
+        setTimeout(() => {
+          const el = document.getElementById(sectionId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 460);
+      } else {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function renderCurrentRoute() {
+      const hash = getRoute();
+      const root = document.getElementById('app-root');
+
+      if (hash === '#/' || hash === '') {
+        root.innerHTML = renderHomePage();
+        initHeroCanvas();
+        initParallax();
+        switchErpTab(0);
+      } else if (hash === '#/services') {
+        root.innerHTML = renderServicesDirectoryPage();
+      } else if (hash.startsWith('#/services/')) {
+        const slug = hash.replace('#/services/', '');
+        root.innerHTML = renderServiceDetailPage(slug);
+      } else if (hash === '#/about') {
+        root.innerHTML = renderAboutPage();
+      } else if (hash === '#/track') {
+        root.innerHTML = renderTrackPage();
+      } else if (hash === '#/contact') {
+        root.innerHTML = `<div class="pt-20">${renderContactSectionHtml()}</div>`;
+      } else if (hash === '#/privacy') {
+        root.innerHTML = renderLegalPage('privacy');
+      } else if (hash === '#/terms') {
+        root.innerHTML = renderLegalPage('terms');
+      } else {
+        root.innerHTML = renderHomePage();
+        initHeroCanvas();
+        switchErpTab(0);
+      }
+
+      updateActiveNav(hash);
+      initRevealObserver();
+      initTiltCards();
+      initCustomCursorTargets();
+    }
+
+    function updateActiveNav(hash) {
+      document.querySelectorAll('.nav-link').forEach(a => {
+        a.classList.remove('text-white', 'bg-white/10');
+        const target = a.getAttribute('data-nav');
+        if ((hash === '#/' && target === 'home') ||
+            (hash.startsWith('#/services') && target === 'services') ||
+            (hash === '#/about' && target === 'about') ||
+            (hash === '#/track' && target === 'track') ||
+            (hash === '#/contact' && target === 'contact')) {
+          a.classList.add('text-white', 'bg-white/10');
+        }
+      });
+    }
+
+    // ERP Anonymized Tab Switcher
+    function switchErpTab(index) {
+      const tabs = document.querySelectorAll('.erp-tab');
+      tabs.forEach((btn, i) => {
+        btn.className = `erp-tab px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all ${i === index ? 'bg-emeraldBrand text-white font-semibold' : 'glass text-silverGray hover:text-white'}`;
+      });
+      const panel = document.getElementById('erp-panel');
+      if (!panel) return;
+      const views = [
+        `<div class="grid grid-cols-3 gap-3">
+          <div class="glass rounded-xl p-3"><p class="font-mono text-[10px] text-silverGray">QUEUE</p><p class="font-display font-bold text-white text-lg mt-1">Active Desk</p></div>
+          <div class="glass rounded-xl p-3"><p class="font-mono text-[10px] text-silverGray">VERIFICATION</p><p class="font-display font-bold text-emeraldBrand text-lg mt-1">Pre-Check</p></div>
+          <div class="glass rounded-xl p-3"><p class="font-mono text-[10px] text-silverGray">UPDATES</p><p class="font-display font-bold text-white text-lg mt-1">Digital Sync</p></div>
+        </div>
+        <div class="glass rounded-2xl p-4 space-y-2 text-xs">
+          <div class="flex justify-between text-silverGray font-mono border-b border-white/10 pb-2"><span>DEMO REF</span><span>CATEGORY</span><span>STAGE</span></div>
+          <div class="flex justify-between text-white"><span>CSC-DEMO-01</span><span>Document Service</span><span class="text-emeraldBrand">Processed</span></div>
+          <div class="flex justify-between text-white/80"><span>CSC-DEMO-02</span><span>Education Portal</span><span class="text-amber-300">In Review</span></div>
+        </div>`,
+        `<div class="glass rounded-2xl p-4 space-y-2 text-xs">
+          <p class="font-mono text-emeraldBrand">APPLICATION PIPELINE (ANONYMIZED DEMO)</p>
+          <p class="text-silverGray">Structured form capture with attachment checklist verification prior to portal upload.</p>
+          <div class="h-2 rounded-full bg-obsidian overflow-hidden mt-3"><div class="h-full w-4/5 bg-emeraldBrand rounded-full"></div></div>
+        </div>`,
+        `<div class="glass rounded-2xl p-4 space-y-2 text-xs">
+          <p class="font-mono text-emeraldBrand">DOCUMENT VAULT & FORMATTER</p>
+          <p class="text-silverGray">Automated scan resolution sizing (PDF/JPEG) ensuring clean uploads on strict portal forms.</p>
+        </div>`,
+        `<div class="glass rounded-2xl p-4 space-y-2 text-xs">
+          <p class="font-mono text-emeraldBrand">BILLING & ACKNOWLEDGMENT</p>
+          <p class="text-silverGray">Itemized receipt generation and direct digital status sharing via WhatsApp.</p>
+        </div>`
+      ];
+      panel.innerHTML = views[index] || views[0];
+    }
+
+    // Portfolio Filter
+    function filterPortfolio(cat, btn) {
+      document.querySelectorAll('#portfolio-filters button').forEach(b => {
+        b.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium transition-all glass text-silverGray hover:text-white';
+      });
+      btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-emeraldBrand text-white';
+      document.getElementById('portfolio-grid').innerHTML = renderPortfolioCards(cat);
+      initRevealObserver();
+      initCustomCursorTargets();
+    }
+
+    // Directory Search
+    function filterDirectory(query) {
+      const q = query.trim().toLowerCase();
+      document.querySelectorAll('.dir-card').forEach(card => {
+        const text = card.getAttribute('data-search') || '';
+        card.style.display = text.includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    // FAQ Toggle
+    function toggleFaq(idx) {
+      const ans = document.getElementById(`faq-ans-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const isHidden = ans.classList.contains('hidden');
+      ans.classList.toggle('hidden');
+      icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    // Contact Form Submission (Client Confirmation + Direct WhatsApp Option)
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('c-name').value.trim();
+      const mobile = document.getElementById('c-mobile').value.trim();
+      const service = document.getElementById('c-service').value;
+      const msg = document.getElementById('c-msg').value.trim();
+      const status = document.getElementById('contact-status');
+      status.classList.remove('hidden');
+      status.textContent = `Request noted for ${name}. Opening WhatsApp / confirm desk at ${BRAND_CONFIG.phoneDisplay}.`;
+      const waText = encodeURIComponent(`Hello SMART CSC Gorakhpur,\nName: ${name}\nMobile: ${mobile}\nService: ${service}\nDetails: ${msg}`);
+      setTimeout(() => {
+        window.open(`https://wa.me/919350840070?text=${waText}`, '_blank', 'noopener,noreferrer');
+      }, 600);
+    }
+
+    // Track Demo Lookup
+    function handleTrackLookup(e) {
+      e.preventDefault();
+      const val = document.getElementById('track-input').value.trim().toUpperCase();
+      const box = document.getElementById('track-result');
+      box.classList.remove('hidden');
+      if (val === 'CSC-DEMO-01') {
+        box.innerHTML = `
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <div><span class="font-mono text-xs text-emeraldBrand">ANONYMIZED DEMO STATUS</span><h3 class="font-display font-bold text-xl text-white">Ref: ${val}</h3></div>
+            <span class="px-3 py-1 rounded-full bg-emeraldBrand/20 text-emeraldBrand font-mono text-xs">READY FOR COLLECTION</span>
+          </div>
+          <p class="text-sm text-silverGray">This is a conceptual preview of SMART CSC's ERP tracking integration. For live status on your submitted application, please message <strong class="text-white">${BRAND_CONFIG.phoneDisplay}</strong> on WhatsApp.</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <p class="text-sm text-white font-semibold">Live Portal Sync Required for Reference "${val}"</p>
+          <p class="text-xs text-silverGray">Online self-tracking connects to SMART CSC's internal ERP desk. For immediate verification of your slip, tap below to check directly via WhatsApp.</p>
+          <a href="${BRAND_CONFIG.whatsappHref}" target="_blank" rel="noopener noreferrer" class="inline-block px-5 py-2.5 rounded-xl bg-emeraldBrand text-white text-xs font-semibold">Verify via WhatsApp →</a>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 7. VISUAL ENGINE: CANVAS NETWORK, PARALLAX, REVEAL, TILT, CURSOR
+    // =========================================================================
+    function initHeroCanvas() {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const ctx = canvas.getContext('2d');
+      let w, h, nodes = [];
+      const count = window.innerWidth < 768 ? 28 : 54;
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < count; i++) {
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.8 + 1
+        });
+      }
+
+      function draw() {
+        if (!document.getElementById('hero-canvas')) return;
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle thin grid
+        ctx.strokeStyle = 'rgba(10, 45, 98, 0.22)';
+        ctx.lineWidth = 1;
+        const step = 72;
+        for (let gx = 0; gx < w; gx += step) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+        }
+        for (let gy = 0; gy < h; gy += step) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+        }
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx; n.y += n.vy;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = i % 5 === 0 ? 'rgba(40, 167, 69, 0.85)' : 'rgba(248, 250, 252, 0.35)';
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 135) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(40, 167, 69, ${(1 - dist / 135) * 0.22})`;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function initParallax() {
+      if (window.innerWidth < 1024 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const hero = document.getElementById('hero');
+      if (!hero) return;
+      hero.addEventListener('mousemove', (e) => {
+        const cx = (e.clientX - window.innerWidth / 2);
+        const cy = (e.clientY - window.innerHeight / 2);
+        hero.querySelectorAll('.parallax-layer, [data-parallax]').forEach(el => {
+          const speed = parseFloat(el.getAttribute('data-parallax')) || 0.02;
+          el.style.transform = `translate3d(${cx * speed}px, ${cy * speed}px, 0)`;
+        });
+      });
+    }
+
+    function initRevealObserver() {
+      const items = document.querySelectorAll('.reveal');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(el => obs.observe(el));
+    }
+
+    function initTiltCards() {
+      if (window.innerWidth < 1024) return;
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) scale(1.01)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+      });
+    }
+
+    function initCustomCursor() {
+      const cursor = document.getElementById('custom-cursor');
+      if (!cursor || !window.matchMedia('(pointer: fine)').matches) return;
+      document.body.classList.add('has-custom-cursor');
+      window.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+      });
+    }
+
+    function initCustomCursorTargets() {
+      const cursor = document.getElementById('custom-cursor');
+      if (!cursor || !window.matchMedia('(pointer: fine)').matches) return;
+      document.querySelectorAll('[data-cursor]').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursor.textContent = el.getAttribute('data-cursor');
+          cursor.classList.remove('w-3', 'h-3', 'bg-emeraldBrand/90');
+          cursor.classList.add('w-16', 'h-16', 'bg-obsidian/85', 'border-emeraldBrand');
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.textContent = '';
+          cursor.classList.add('w-3', 'h-3', 'bg-emeraldBrand/90');
+          cursor.classList.remove('w-16', 'h-16', 'bg-obsidian/85', 'border-emeraldBrand');
+        });
+      });
+    }
+
+    // Mobile Menu Controls
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      mobileDrawer.classList.remove('hidden');
+      mobileDrawer.classList.add('flex');
+    });
+    function closeMobileMenu() {
+      mobileDrawer.classList.add('hidden');
+      mobileDrawer.classList.remove('flex');
+    }
+    document.getElementById('mobile-close-btn').addEventListener('click', closeMobileMenu);
+
+    // Navbar Scroll Compactness
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('#navbar nav');
+      if (window.scrollY > 40) {
+        nav.classList.add('py-2', 'glass-strong', 'shadow-2xl');
+        nav.classList.remove('py-3', 'glass');
+      } else {
+        nav.classList.add('py-3', 'glass');
+        nav.classList.remove('py-2', 'glass-strong', 'shadow-2xl');
+      }
+    });
+
+    // Boot Application
+    window.addEventListener('hashchange', renderCurrentRoute);
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year-span').textContent = new Date().getFullYear();
+      document.getElementById('whatsapp-float').href = BRAND_CONFIG.whatsappHref;
+      renderLogoInto('preloader-logo');
+      renderLogoInto('nav-logo');
+      renderLogoInto('footer-logo');
+      initCustomCursor();
+      renderCurrentRoute();
+
+      // Short, non-blocking branded preloader dismiss
+      setTimeout(() => {
+        const pre = document.getElementById('preloader');
+        pre.style.opacity = '0';
+        setTimeout(() => pre.style.display = 'none', 450);
+      }, 650);
+    });
+  </script>
+</body>
+</html>
+
+How to Customize & Deploy
+
+1.  Add Your Official Logo: Upload your logo (e.g., logo.png or logo.svg)
+    alongside index.html, then set logoUrl: './logo.png' inside BRAND_CONFIG.
+2.  Connect Live Tracking (/track): Replace the lookup inside
+    handleTrackLookup() with a fetch() call to your internal SMART CSC ERP API
+    endpoint so customers receive live status updates by reference ID.
+3.  Add Verified Reviews Later: Once you have real customer testimonials, drop
+    them directly into Section 09 alongside the Service Commitment block.
+4.  Deploy: Save the code above as index.html and drag-and-drop the folder onto
+    Netlify Drop, Vercel, or upload it to your hosting public_html directory.
